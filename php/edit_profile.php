@@ -1,5 +1,5 @@
 <?php
-include("ownersession.php");
+include("session(staffadmin).php");
 require 'config.php';
 require 'admin_layout.php';
 

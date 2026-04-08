@@ -24,7 +24,7 @@ if(isset($_POST['update_menu'])) {
     
     // Nếu có chọn ảnh mới
     if(isset($_FILES['image']) && $_FILES['image']['error'] == 0){
-        $target_dir = "../image/";
+        $target_dir = "../assets/img/";
         $file_name = basename($_FILES['image']["name"]);
         $file_name = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $file_name);
         $new_target_file = $target_dir . time() . "_" . $file_name;
@@ -96,7 +96,7 @@ render_admin_header('Sửa Món ăn');
             <!-- Xem trước ảnh -->
             <div style="grid-column: span 2; text-align: center; margin-bottom: 1rem;">
                 <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Hình ảnh hiện tại</label>
-                <img src="../<?php echo str_replace('\\', '/', htmlspecialchars($product['product_image'])); ?>" alt="Current Image" 
+                <img src="../<?php echo str_replace('image/', 'assets/img/', str_replace('\\', '/', htmlspecialchars($product['product_image']))); ?>" alt="Current Image" 
                      style="width: 150px; height: 150px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
             </div>
 

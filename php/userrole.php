@@ -164,7 +164,7 @@
         </a>
     </div>
 
-    <a href="homepage.php" class="home-link">
+    <a href="../index.php" class="home-link">
         <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Back to Homepage
     </a>
 

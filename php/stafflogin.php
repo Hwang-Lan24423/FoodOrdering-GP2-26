@@ -1,18 +1,4 @@
-<?php 
-require_once __DIR__ . '/../src/Controllers/AuthController.php';
-$auth = new AuthController();
-$errors = array();
-
-if (isset($_POST['login-btn'])) {
-    $response = $auth->login($_POST['username'], $_POST['password'], 2);
-    if ($response['success']) {
-        header('location: ' . $response['redirect']);
-        exit();
-    } else {
-        $errors = $response['errors'];
-    }
-}
-?>
+<?php require_once 'authController1.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -238,13 +224,13 @@ if (isset($_POST['login-btn'])) {
                 </div>
             </div>
             
-            <button type="submit" name="login-btn" class="btn-primary">
+            <button type="submit" name="staff-login-btn" class="btn-primary">
                 Login <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
             </button>
             
             <div class="links-wrapper">
-                <a href="forgot_password1.php">Quên mật khẩu?</a>
-                <a href="homepage.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
+                <a href="forgot_password.php">Quên mật khẩu?</a>
+                <a href="userrole.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
             </div>
         </form>
     </div>

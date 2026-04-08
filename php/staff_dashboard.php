@@ -1,28 +1,38 @@
-<?php 
-require_once __DIR__ . '/../includes/header.php';
-require_once __DIR__ . '/../includes/navbar.php';
+<?php
+include("session(staffadmin).php");
 
-// Check staff role (Role 2 = Staff, Role 3 = Admin)
-if (!isset($_SESSION['role']) || ($_SESSION['role'] != 2 && $_SESSION['role'] != 3)) {
-    header('location: stafflogin.php');
-    exit();
-}
 ?>
 
-<div class="container py-5">
-    <div class="row">
-        <div class="col-md-12">
-            <h2 class="mb-4 d-flex align-items-center gap-2">
-                <i data-lucide="layout-dashboard" class="text-primary"></i> 
-                Hệ thống Quản lý Sản phẩm
-            </h2>
-            <div class="card shadow-sm border-0">
-                <div class="card-body">
-                    <?php include("add_staff.php"); ?>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<html>
+    <head>
+        <title> Menu Page </title>
+		<link href="https://fonts.googleapis.com/css2?family=Raleway&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ"crossorigin="annonymous">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+            <link rel="stylesheet" type="text/css" href="header1.php">
+            <link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> 
+        <style>
+            header {
+            background-image: url('bake1.png');
+            background-repeat: no-repeat;
+            background-size: initial;
+            background-position: center;
+            height: 150px;
+            position: relative;
+            }
+		</style>
+    </head>
+    <body>
+    <header>
+       <?php include("header1.php"); ?>
+    </header>
+    <body>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+    <div class="container1">
+        <?php include("add.php"); ?>
+    </div>
+
+    </body>
+</html>

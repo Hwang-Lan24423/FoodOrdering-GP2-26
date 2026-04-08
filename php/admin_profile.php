@@ -1,5 +1,5 @@
 <?php 
-include("ownersession.php");
+include("session(staffadmin).php");
 require 'config.php';
 require 'admin_layout.php';
 
@@ -25,7 +25,7 @@ render_admin_header('Thông tin Cá nhân');
     <!-- Avatar -->
     <div style="text-align: center; margin-bottom: 2rem;">
         <?php 
-        $avatar = ($admin['gender'] == "Male") ? "../image/male.png" : "../image/female.png"; 
+        $avatar = ($admin['gender'] == "Male") ? "../assets/img/male.png" : "../assets/img/female.png"; 
         ?>
         <img src="<?php echo $avatar; ?>" alt="Avatar" style="width: 120px; height: 120px; border-radius: 50%; background: #e2e8f0; border: 4px solid #f1f5f9; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); object-fit: contain;">
         <h4 style="margin-top: 1rem; color: var(--text-main);"><?php echo htmlspecialchars($admin['username'] ?? ''); ?></h4>
