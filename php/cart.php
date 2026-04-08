@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1,shrink-to-fit=no">
     <title>Bake n Take Cart</title>
-    <link rel="stylesheet" href="../css/bot.css">
+    <link rel="stylesheet" href="../assets/css/bot.css">
     <style type="text/css">
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
@@ -187,7 +187,7 @@
                                 
                                 <td class="text-left font-weight-bold"><?= $row['product_name']?></td>
                                 <td>
-                                    <img src="../<?= $row['product_image']?>" class="cart-img" alt="<?= $row['product_name']?>">
+                                    <img src="<?= '../' . str_replace('image/', 'assets/img/', $row['product_image']) ?>" class="cart-img" alt="<?= $row['product_name']?>">
                                 </td>
                                 <td>
                                     <?= number_format($row['product_price'], 0, ',', '.');?>₫

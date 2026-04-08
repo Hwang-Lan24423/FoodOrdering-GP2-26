@@ -1,20 +1,4 @@
-<?php 
-require_once __DIR__ . '/../src/Controllers/AuthController.php';
-$auth = new AuthController();
-$errors = array();
-
-if (isset($_POST['signup-btn'])) {
-    $response = $auth->signup($_POST, 1);
-    if ($response['success']) {
-        header('location: ' . $response['redirect']);
-        exit();
-    } else {
-        $errors = $response['errors'];
-        $username = $_POST['username'];
-        $email = $_POST['email'];
-    }
-}
-?>
+<?php require_once 'authController.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

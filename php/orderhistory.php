@@ -15,7 +15,7 @@ require 'config.php';
     <!-- Frameworks & Icons -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="../css/bot.css">
+    <link rel="stylesheet" href="../assets/css/bot.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;

@@ -180,7 +180,7 @@
                         <h3>Favourite Cakes</h3>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/strawberry.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/strawberry.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -195,7 +195,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/chocolate.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/chocolate.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -211,7 +211,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/cheesecake.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/cheesecake.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -234,7 +234,7 @@
                         <h3>Irresistible Cakes</h3>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/oreocake.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/oreocake.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -249,7 +249,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/tiramisu.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/tiramisu.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -265,7 +265,7 @@
                     </div>
                     
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/caramel.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/caramel.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -284,7 +284,7 @@
                         <h3>Pastries</h3>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/macaroon1.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/macaroon1.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -300,7 +300,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/b3.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/b3.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -316,7 +316,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/hokkaido.jpg);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/hokkaido.jpg);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -352,7 +352,7 @@
                         <h3></h3>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/watermelon.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/watermelon.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -368,7 +368,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/mango.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/mango.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -384,7 +384,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/greentea.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/greentea.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -400,7 +400,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/orange.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/orange.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -422,7 +422,7 @@
                         <h3></h3>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/original.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/original.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -438,7 +438,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/yam.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/yam.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -455,7 +455,7 @@
                     </div>
                     
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/chocolatemt.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/chocolatemt.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -472,7 +472,7 @@
                     </div>
 
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/blue.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/blue.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -493,7 +493,7 @@
                         <h3></h3>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/burnt.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/burnt.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -509,7 +509,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/horlicks.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/horlicks.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -525,7 +525,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/brown.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/brown.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -541,7 +541,7 @@
                         </div>
                     </div>
                     <div class="menus d-flex ftco-animate">
-                        <div class="menu-img img" style="background-image: url(../images/strawberrymilktea.png);"></div>
+                        <div class="menu-img img" style="background-image: url(assets/img/strawberrymilktea.png);"></div>
                         <div class="text">
                             <div class="d-flex">
                                 <div class="one-half">
@@ -564,7 +564,7 @@
 
     <!-- testimonial section starts -->
     <section class="ftco-section testimony-section img" id="testimonial"
-        style="background-image: url(../images/bg_1.jpg);">
+        style="background-image: url(assets/img/bg_1.jpg);">
         <div class="overlay"></div>
         <div class="container">
             <div class="row justify-content-center mb-5">
@@ -586,7 +586,7 @@
                                         The tiramisu cake was spot on and service was amazing.
                                     </p>
                                     <div class="d-flex align-items-center">
-                                        <div class="user-img" style="background-image: url(../images/girl.png);"></div>
+                                        <div class="user-img" style="background-image: url(assets/img/girl.png);"></div>
                                         <div class="pl-3">
                                             <p class="name">Emily</p>
                                             <span class="position">Customer</span>
@@ -605,7 +605,7 @@
                                         Staff was extremely helpful in assisting my enquiries. 
                                     </p>
                                     <div class="d-flex align-items-center">
-                                        <div class="user-img" style="background-image: url(../images/boy.png);"></div>
+                                        <div class="user-img" style="background-image: url(assets/img/boy.png);"></div>
                                         <div class="pl-3">
                                             <p class="name">Jeff </p>
                                             <span class="position">Customer</span>
@@ -692,7 +692,7 @@
             <div class="row">
                 <div class="col-md-6 col-lg-3 ftco-animate">
                     <div class="staff">
-                        <div class="img" style="background-image: url(../images/chef1.jpg);"></div>
+                        <div class="img" style="background-image: url(assets/img/chef1.jpg);"></div>
                         <div class="text pt-4">
                             <h3>Jordan</h3>
                             <span class="position mb-2">Owner</span>
@@ -709,7 +709,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3 ftco-animate">
                     <div class="staff">
-                        <div class="img" style="background-image: url(../images/cakedesigner.jpg);"></div>
+                        <div class="img" style="background-image: url(assets/img/cakedesigner.jpg);"></div>
                         <div class="text pt-4">
                             <h3>Ishhana</h3>
                             <span class="position mb-2">Cake Designer</span>
@@ -726,7 +726,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3 ftco-animate">
                     <div class="staff">
-                        <div class="img" style="background-image: url(../images/chef5.jpeg);"></div>
+                        <div class="img" style="background-image: url(assets/img/chef5.jpeg);"></div>
                         <div class="text pt-4">
                             <h3>Farah Elisya</h3>
                             <span class="position mb-2">Executive Chef</span>
@@ -743,7 +743,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3 ftco-animate">
                     <div class="staff">
-                        <div class="img" style="background-image: url(../images/chef3.jpg);"></div>
+                        <div class="img" style="background-image: url(assets/img/chef3.jpg);"></div>
                         <div class="text pt-4">
                             <h3>Koh Jia Yu</h3>
                             <span class="position mb-2">Manager</span>
@@ -765,7 +765,7 @@
 
     <!-- order a cake section starts -->
 
-    <section class="ftco-section img" id="order" style="background-image: url(../images/order_bg.jpg);"
+    <section class="ftco-section img" id="order" style="background-image: url(assets/img/order_bg.jpg);">
         data-stellar-background-ratio="0.05">
         <div class="container">
             <div class="row d-flex">
@@ -845,7 +845,7 @@
                             <div class="overlay overlay-bg"></div>
                             <a href="https://www.storehub.com/blog/bubble-tea-malaysia-trend/" target="_blank">
                                 <div class="thumb">
-                                    <img src="../images/cat-widget1.jpg" alt=""
+                                    <img src="assets/img/cat-widget1.jpg" alt=""
                                         class="content-image img-fluid d-block mx-auto">
                                 </div>
                                 <div class="content-details">
@@ -863,7 +863,7 @@
                             <div class="overlay overlay-bg"></div>
                             <a href="https://www.sogoodmagazine.com/pastry-blog/" target="_blank">
                                 <div class="thumb">
-                                    <img src="../images/cat-widget2.jpg" alt=""
+                                    <img src="assets/img/cat-widget2.jpg" alt=""
                                         class="content-image img-fluid d-block mx-auto">
                                 </div>
                                 <div class="content-details">
@@ -881,7 +881,7 @@
                             <div class="overlay overlay-bg"></div>
                             <a href="https://thecakeblog.com/" target="_blank">
                                 <div class="thumb">
-                                    <img src="../images/cat-widget3.jpg" alt=""
+                                    <img src="assets/img/cat-widget3.jpg" alt=""
                                         class="content-image img-fluid d-block mx-auto">
                                 </div>
                                 <div class="content-details">
@@ -928,18 +928,15 @@
                     <div class="ftco-footer-widget mb-4">
                         <h2 class="ftco-heading-2">Store Location</h2>
                         <ul class="list-unstyled open-hours">
-                            <li class="d-flex"><span>Sri Petaling</span><span></span></li>
-                            <li class="d-flex"><span>Kuchai Lama</span><span></span></li>
-                            <li class="d-flex"><span>Bukit Jalil</span><span></span></li>
-                            <li class="d-flex"><span>Taman Gembira</span><span></span></li>
+                            <li class="d-flex"><span>200 Cần Giuộc, An Khê, Đà Nẵng</span><span></span></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="ftco-footer-widget mb-4">
                         <h2 class="ftco-heading-2">Contact Us</h2>
-                        <p>Email: bakentakebakery7@gmail.com</p>
-                        <p>Phone: 1300-6678452</p>
+                        <p>Email: bakentakebakery@gmail.com</p>
+                        <p>Phone: 0123- 456789</p>
                     </div>
                 </div>
             </div>
@@ -954,19 +951,19 @@
 
 
     <!-- scripts -->
-    <script src="../js/jquery.min.js"></script>
-    <script src="../js/jquery-migrate-3.0.1.min.js"></script>
-    <script src="../js/bootstrap.min.js"></script>
-    <script src="../js/jquery.waypoints.min.js"></script>
-    <script src="../js/jquery.stellar.min.js"></script>
-    <script src="../js/owl.carousel.min.js"></script>
-    <script src="../js/jquery.magnific-popup.min.js"></script>
-    <script src="../js/aos.js"></script>
-    <script src="../js/jquery.animateNumber.min.js"></script>
-    <script src="../js/bootstrap-datepicker.js"></script>
-    <script src="../js/jquery.timepicker.min.js"></script>
-    <script src="../js/scrollax.min.js"></script>
-    <script src="../js/main.js"></script>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.waypoints.min.js"></script>
+    <script src="assets/js/jquery.stellar.min.js"></script>
+    <script src="assets/js/owl.carousel.min.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/jquery.animateNumber.min.js"></script>
+    <script src="assets/js/bootstrap-datepicker.js"></script>
+    <script src="assets/js/jquery.timepicker.min.js"></script>
+    <script src="assets/js/scrollax.min.js"></script>
+    <script src="assets/js/main.js"></script>
     <script src="http://code.jquery.com/jquery-3.4.1.min.js"></script>
 
     <script type ="text/javascript">

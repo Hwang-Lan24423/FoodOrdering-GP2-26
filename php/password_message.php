@@ -1,4 +1,4 @@
-<?php require_once 'authController.php'; ?>
+<?php require_once 'authController1.php'; ?>
 
 <!DOCTYPE html>
 <html lang="en">

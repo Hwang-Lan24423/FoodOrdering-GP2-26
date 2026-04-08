@@ -1,18 +1,4 @@
-<?php 
-require_once __DIR__ . '/../src/Controllers/AuthController.php';
-$auth = new AuthController();
-$errors = array();
-
-if (isset($_POST['login-btn'])) {
-    $response = $auth->login($_POST['username'], $_POST['password'], 1);
-    if ($response['success']) {
-        header('location: ' . $response['redirect']);
-        exit();
-    } else {
-        $errors = $response['errors'];
-    }
-}
-?>
+<?php require_once 'authController.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,7 +59,7 @@ if (isset($_POST['login-btn'])) {
             <div class="links-wrapper">
                 <span class="signup-text">Not yet a member? <a href="signup.php">Sign Up</a></span>
                 <a href="forgot_password.php">Quên mật khẩu?</a>
-                <a href="homepage.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
+                <a href="userrole.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
             </div>
         </form>
     </div>

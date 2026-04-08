@@ -17,7 +17,7 @@ if(isset($_POST['submit'])){
     
     // Handle image upload
     if(isset($_FILES['image']) && $_FILES['image']['error'] == 0){
-        $target_dir = "../image/";
+        $target_dir = "../assets/img/";
         $file_name = basename($_FILES['image']["name"]);
         // Clean filename for safety
         $file_name = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $file_name);
@@ -109,7 +109,7 @@ render_admin_header('Quản lý Menu');
                     ?>
                     <tr>
                         <td>
-                            <img src="../<?php echo str_replace('\\', '/', htmlspecialchars($row['product_image'])); ?>" alt="product" 
+                            <img src="../<?php echo str_replace('image/', 'assets/img/', str_replace('\\', '/', htmlspecialchars($row['product_image']))); ?>" alt="product" 
                                  style="width: 50px; height: 50px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border-color);">
                         </td>
                         <td>
