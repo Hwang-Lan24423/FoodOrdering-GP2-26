@@ -89,6 +89,7 @@ render_admin_header('Dashboard Overview');
                     <th>Amount</th>
                     <th>Status</th>
                     <th>Date</th>
+                    <th>Note</th>
                 </tr>
             </thead>
             <tbody>

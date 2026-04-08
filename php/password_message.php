@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <!-- CSS only -->
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/css/style.css">
 
     <title>Password Message</title>
 </head>
@@ -16,7 +16,7 @@
             <nav>
               <h2 style="color: white;">Login Page</h2>
                 <ul>
-                    <li><a href="homepage.php">Home</a></li>
+                    <li><a href="userrole.php">Home</a></li>
                 </ul>
             </nav>
     

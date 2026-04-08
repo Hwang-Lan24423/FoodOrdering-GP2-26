@@ -59,7 +59,7 @@
             <div class="links-wrapper">
                 <span class="signup-text">Not yet a member? <a href="signup.php">Sign Up</a></span>
                 <a href="forgot_password.php">Quên mật khẩu?</a>
-                <a href="userrole.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
+                <a href="userrole.php" style="color: var(--text-muted);">Back to Homepage</a>
             </div>
         </form>
     </div>

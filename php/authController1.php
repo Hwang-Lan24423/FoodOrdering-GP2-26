@@ -1,81 +1,248 @@
 <?php
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../src/Controllers/AuthController.php';
+require '../config/database.php';
+require_once __DIR__ . '/../src/Controllers/EmailController.php';
 
-$auth = new AuthController();
+$emailController = new EmailController();
 $errors = array();
 $username = "";
 $email = "";
 
-// SIGN UP
+// if user clicks on the sign up button
 if (isset($_POST['signup-btn'])) {
-    $result = $auth->signup($_POST);
-    if ($result['success']) {
-        header('location: ' . $result['redirect']);
-        exit();
-    } else {
-        $errors = $result['errors'];
-        $username = $_POST['username'] ?? '';
-        $email = $_POST['email'] ?? '';
+    $username = $_POST['username'];
+    $email = $_POST['email'];
+    $contact = $_POST['contact'];
+    $address = $_POST['address'];
+    $gender = $_POST['gender'];
+    $position = $_POST['position'];
+    $password = $_POST['password'];
+    $passwordConf = $_POST['passwordConf'];
+
+
+    // validation
+    if (empty($username)) {
+        $errors['username'] = "Username required";
     }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Email address is invalid";
+    }
+    if (empty($email)) {
+        $errors['email'] = "Email required";
+    }
+    if (empty($contact)) {
+        $errors['contact'] = "Contact number required";
+    }
+    if (empty($address)) {
+        $errors['address'] = "Address required";
+    }
+    if (empty($gender)) {
+        $errors['gender'] = "Gender required";
+    }
+    if (empty($position)) {
+        $errors['position'] = "Position required";
+    }
+    if (empty($password)) {
+        $errors['password'] = "Password required";
+    }
+
+    if($password !== $passwordConf) {
+        $errors ['password'] = "The two passwords do not match";
+    }
+
+    $emailQuery = "SELECT * FROM users WHERE email=? LIMIT 1";
+    $stmt = $conn->prepare($emailQuery);
+    $stmt->bind_param('s',$email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $userCount = $result->num_rows;
+    $stmt->close();
+
+    if($userCount > 0) {
+        $errors['email'] = "Email already exists";
+    }
+
+    $usernameQuery = "SELECT * FROM users WHERE username=? LIMIT 1";
+    $stmt = $conn->prepare($usernameQuery);
+    $stmt->bind_param('s',$username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $userCount = $result->num_rows;
+    $stmt->close();
+
+    if($userCount > 0) {
+        $errors['username'] = "Username already exists";
+    }
+
+
+    if (count($errors) === 0) {
+        $password = password_hash($password, PASSWORD_DEFAULT);
+        $token = bin2hex(random_bytes(50));
+        $verified = false; 
+
+        $sql = "INSERT INTO users (username, email, contact, address, gender, verified, token, password, role) VALUES (?,?,?,?,?,?,?,?,2)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param('sssssbss',$username, $email, $contact, $address, $gender, $verified, $token, $password);
+       
+       if ($stmt->execute()) {
+            // login user
+            $user_id = $conn->insert_id; 
+            $_SESSION['id'] = $user_id;
+            $_SESSION['username'] = $username;
+            $_SESSION['email'] = $email;
+            $_SESSION['verified'] = $verified;
+
+            $emailController->sendVerificationEmail($email, $token, 'index.php');
+
+
+            // flash message
+            $_SESSION['message'] = "You are now logged in!";
+            $_SESSION['alert-class'] = "alert-success";
+            header('location:staff_view.php');
+            exit();
+        } else {
+           $errors['db_error'] = "Database error: failed to register"; 
+       }
+    }
+
 }
 
-// LOGIN
+// if user clicks on the login button 
 if (isset($_POST['login-btn'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
-    $result = $auth->login($username, $password, 1); // Customer role
-    
-    if ($result['success']) {
-        header('location: ' . $result['redirect']);
+
+    // validation
+    if (empty($username)) {
+        $errors['username'] = "Username required";
+    }
+    if (empty($password)) {
+        $errors['password'] = "Password required";
+    }
+
+    if (count($errors)===0) {
+    $sql = "SELECT * FROM users WHERE (email=? OR username=?) AND role=2 LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param('ss',$username, $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $user = $result->fetch_assoc();
+
+    if ($user && password_verify($password, $user['password'])) {
+        // login success
+        $_SESSION['id'] = $user['id'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['email'] = $user['email'];
+        $_SESSION['verified'] = $user['verified'];
+        // flash message
+        $_SESSION['message'] = "You are now logged in!";
+        $_SESSION['alert-class'] = "alert-success";
+        header('location:staff_view.php');
         exit();
     } else {
-        $errors = $result['errors'];
+        $errors['login_fail']= "Wrong credentials";
     }
 }
 
-// LOGOUT
+}
+
+//logout user 
 if (isset($_GET['logout'])) {
-    $auth->logout($_SESSION['role'] ?? 1);
-}
-
-// Verification function expected by index.php
-function verifyUser($token) {
-    global $auth;
-    $auth->verify($token, $_SESSION['role'] ?? 1);
-}
-
-// Reset Password function expected by index.php
-function resetPassword($token) {
-    // Basic logic for reset password routing
-    $_SESSION['password-token'] = $token;
-    header('location: reset_password.php');
+    session_destroy();
+    unset($_SESSION['id']);
+    unset($_SESSION['username']);
+    unset($_SESSION['email']);
+    unset($_SESSION['verified']);
+    header('location: stafflogin.php');
     exit();
 }
 
-// Staff Login
-if (isset($_POST['staff-login-btn'])) {
-    $result = $auth->login($_POST['username'], $_POST['password'], 2); // Staff role
-    if ($result['success']) {
-        header('location: ' . $result['redirect']);
-        exit();
+// verify user by token
+function verifyUser($token)
+{
+    global $conn;
+    $sql = "SELECT * FROM users WHERE token='$token' LIMIT 1";
+    $result = mysqli_query($conn, $sql);
+
+    if (mysqli_num_rows($result) > 0) {
+        $user = mysqli_fetch_assoc($result);
+        $update_query = "UPDATE users SET verified=1 WHERE token='$token'";
+
+        if (mysqli_query($conn, $update_query)) {
+          // log user in   
+            $_SESSION['id'] = $user['id'];
+            $_SESSION['username'] = $user['username'];
+            $_SESSION['email'] = $user['email'];
+            $_SESSION['verified'] = 1;
+         // flash message
+            $_SESSION['message'] = "Your email address has been successfully verified!";
+            $_SESSION['alert-class'] = "alert-success";
+            header('location:staff_view.php');
+            exit();
+        }
     } else {
-        $errors = $result['errors'];
+        echo 'User not found';
     }
 }
 
-// Admin Login
-if (isset($_POST['admin-login-btn'])) {
-    $result = $auth->login($_POST['username'], $_POST['password'], 3); // Admin role
-    if ($result['success']) {
-        header('location: ' . $result['redirect']);
-        exit();
-    } else {
-        $errors = $result['errors'];
+// if user clicks on the forgot password button
+if (isset($_POST['forgot-password'])) {
+    $email = $_POST['email'];
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Email address is invalid";
+    }
+    if (empty($email)) {
+        $errors['email'] = "Email required";
+    }
+
+    if (count($errors) ==0) {
+       $sql = "SELECT * FROM users WHERE email='$email' LIMIT 1"; 
+       $result = mysqli_query($conn, $sql);
+       $user = mysqli_fetch_assoc($result);
+       $token = $user['token'];
+       $emailController->sendPasswordResetLink($email, $token, 'index.php');
+       header('location: password_message.php');
+       exit(0);
     }
 }
-?>
+
+// if user clicked on the reset password button
+if (isset($_POST['reset-password-btn'])) {
+    $password = $_POST['password'];
+    $passwordConf = $_POST['passwordConf'];
+
+    if (empty($password) || empty($passwordConf)) {
+        $errors['password'] = "Password required";
+    }
+    if($password !== $passwordConf) {
+        $errors ['password'] = "The two passwords do not match";
+    }
+
+    $password = password_hash($password, PASSWORD_DEFAULT);
+    $email = $_SESSION['email'];
+
+    if(count($errors)== 0) {
+        $sql= "UPDATE users SET password='$password' WHERE email='$email'";
+        $result= mysqli_query($conn, $sql);
+        if ($result) {
+            header('location:stafflogin.php');
+            exit(0);
+        }
+    }
+}
+
+function resetPassword($token)
+{
+    global $conn;
+    $sql = "SELECT * FROM users WHERE token='$token' LIMIT 1";
+    $result = mysqli_query($conn, $sql);
+    $user = mysqli_fetch_assoc($result);
+    $_SESSION['email'] = $user['email'];
+    header('location: reset_password.php');
+    exit(0);
+}

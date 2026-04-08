@@ -32,7 +32,7 @@ if (!isset($_SESSION['id'])) {
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Custom Auth Styles -->
-    <link rel="stylesheet" href="../css/auth_style.css">
+    <link rel="stylesheet" href="../assets/css/auth_style.css">
 </head>
 <body>
 

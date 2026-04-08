@@ -224,13 +224,13 @@
                 </div>
             </div>
             
-            <button type="submit" name="staff-login-btn" class="btn-primary">
+            <button type="submit" name="login-btn" class="btn-primary">
                 Login <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
             </button>
             
             <div class="links-wrapper">
-                <a href="forgot_password.php">Quên mật khẩu?</a>
-                <a href="userrole.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
+                <a href="forgot_password1.php">Quên mật khẩu?</a>
+                <a href="userrole.php" style="color: var(--text-muted);">Back to Homepage</a>
             </div>
         </form>
     </div>
