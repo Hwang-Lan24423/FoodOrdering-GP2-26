@@ -9,5 +9,9 @@ if (!isset($_SESSION['id']))
 }
 else{
 	$id = $_SESSION["id"];
+    // Tự động gán role cho Staff nếu chưa có (Role 2) để tương thích với session(staffadmin).php
+    if (!isset($_SESSION['role'])) {
+        $_SESSION['role'] = 2;
+    }
 }	
 ?>

@@ -27,6 +27,15 @@
 
         <form action="login.php" method="post">
             
+            <?php if(isset($_SESSION['message'])): ?>
+                <div class="alert-success">
+                    <li style="justify-content: center;"><i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> <?php echo $_SESSION['message']; ?></li>
+                    <?php 
+                        unset($_SESSION['message']);
+                    ?>
+                </div>
+            <?php endif; ?>
+
             <?php if(count($errors) > 0): ?>
                 <div class="alert-danger">
                     <?php foreach($errors as $error): ?>

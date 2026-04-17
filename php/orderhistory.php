@@ -1,6 +1,6 @@
 <?php
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -41,13 +41,13 @@ require 'config.php';
     </button>
     <div class="collapse navbar-collapse" id="collapsibleNavbar">
         <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a class="nav-link" href="profile.php">Profile</a></li>
-            <li class="nav-item"><a class="nav-link" href="index2.php">Cakes</a></li>
-            <li class="nav-item"><a class="nav-link" href="index1.php">Milk Tea</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu_milktea.php">Milk Tea</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu_cakes.php">Cakes</a></li>
             <li class="nav-item">
                 <a class="nav-link" href="cart.php">Cart <span id="cart-item" class="badge badge-danger"></span></a>
             </li>
             <li class="nav-item"><a class="nav-link active" href="orderhistory.php">History</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.php">Profile</a></li>
             <li class="nav-item">
                 <a href="index.php?logout=1" onclick="return confirm('Are you sure?');" class="nav-link">Logout</a>   
             </li>
@@ -103,7 +103,12 @@ require 'config.php';
                 <div class="order-info-row">
                     <div class="order-info-item" style="flex-basis: 100%;">
                         <span class="order-info-label">Chi tiết món ăn</span>
-                        <span class="order-info-value" style="font-size: 1.1rem; color: #334155;"><?= $row['products'] ?></span>
+                        <span class="order-info-value" style="font-size: 1.1rem; color: #334155; font-weight: 600;"><?= $row['products'] ?></span>
+                        <?php if(!empty($row['note'])): ?>
+                            <div style="margin-top: 8px; font-size: 0.85rem; color: #e11d48; font-style: italic;">
+                                <strong>Ghi chú:</strong> <?= htmlspecialchars($row['note']) ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
 
@@ -145,7 +150,7 @@ require 'config.php';
             </div>
             <h4 style="color: #475569; font-weight: 700;">Chưa có lịch sử</h4>
             <p style="color: #94a3b8;">Bạn chưa thực hiện bất kỳ đơn hàng nào.</p>
-            <a href="index1.php" class="btn-indigo mt-3 px-5">Đặt món ngay</a>
+            <a href="menu_milktea.php" class="btn-indigo mt-3 px-5">Đặt món ngay</a>
         </div>
         <?php
     }

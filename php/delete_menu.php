@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 
 if(isset($_GET['id'])) {
     $id = intval($_GET['id']);

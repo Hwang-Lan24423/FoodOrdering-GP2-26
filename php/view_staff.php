@@ -1,7 +1,7 @@
 <?php
 // Bắt đầu session và gọi cấu hình
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 // Kiểm tra xem có nhận được ID của nhân viên để hiển thị hay không

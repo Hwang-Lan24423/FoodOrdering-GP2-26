@@ -1,6 +1,6 @@
 <?php 
 include("staffsession.php");
-require 'config.php'; 
+require_once __DIR__ . '/../config/database.php'; 
 
 $msg = '';
 $msgClass = '';
@@ -328,11 +328,118 @@ if (isset($_POST['del_data'])) {
             border: none;
             padding: 1rem 1.5rem;
         }
+
+        /* Modern Staff Navbar */
+        .staff-navbar {
+            background: white;
+            border-bottom: 1px solid var(--slate-200);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--slate-900);
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.025em;
+        }
+
+        .brand-icon {
+            background: var(--primary-indigo);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link-item {
+            text-decoration: none;
+            color: var(--slate-600);
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link-item:hover {
+            background: var(--slate-50);
+            color: var(--primary-indigo);
+            text-decoration: none;
+        }
+
+        .nav-link-item.active {
+            background: #f5f3ff;
+            color: var(--primary-indigo);
+        }
+
+        .logout-link {
+            color: #ef4444;
+            margin-left: 1rem;
+            border: 1px solid #fee2e2;
+        }
+
+        .logout-link:hover {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
     </style>
 </head>
 <body>
     
-    <?php include("header8.php"); ?>
+    <!-- Modern Staff Navbar -->
+    <nav class="staff-navbar">
+        <a href="staff_view.php" class="navbar-brand">
+            <div class="brand-icon">
+                <i data-lucide="utensils-crossions" style="width: 20px; height: 20px;"></i>
+            </div>
+            <span>Staff Dashboard</span>
+        </a>
+
+        <div class="navbar-links">
+            <a href="staff_view.php" class="nav-link-item">
+                <i data-lucide="shopping-bag" style="width: 18px;"></i> Đơn hàng
+            </a>
+            <a href="staff_menu.php" class="nav-link-item">
+                <i data-lucide="cake" style="width: 18px;"></i> Thực đơn
+            </a>
+            <a href="staff_inventory.php" class="nav-link-item">
+                <i data-lucide="package" style="width: 18px;"></i> Kho hàng
+            </a>
+            <a href="staff_analytics.php" class="nav-link-item active">
+                <i data-lucide="bar-chart-3" style="width: 18px;"></i> Thống kê
+            </a>
+            <a href="chatbot.php" class="nav-link-item">
+                <i data-lucide="message-square" style="width: 18px;"></i> Chatbot
+            </a>
+            <a href="staff_tickets.php" class="nav-link-item">
+                <i data-lucide="help-circle" style="width: 18px;"></i> Hỗ trợ
+            </a>
+            <a href="stafflogout.php" onclick="return confirm('Bạn có chắc chắn muốn đăng xuất?')" class="nav-link-item logout-link">
+                <i data-lucide="log-out" style="width: 18px;"></i> Thoát
+            </a>
+        </div>
+    </nav>
 
     <div class="main-content">
         <?php if ($msg): ?>

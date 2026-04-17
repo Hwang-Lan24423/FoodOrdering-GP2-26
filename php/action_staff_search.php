@@ -1,6 +1,6 @@
 <?php
 // Gọi tệp cấu hình cơ sở dữ liệu
-include 'config.php';
+require_once __DIR__ . '/../config/database.php';
 $output='';
 
 // Kiểm tra xem có nhận được chuỗi tìm kiếm từ AJAX không

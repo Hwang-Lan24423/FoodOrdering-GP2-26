@@ -1,6 +1,6 @@
 <?php
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 $msg = '';
@@ -18,6 +18,7 @@ if(isset($_POST['update_menu'])) {
     $p_name = mysqli_real_escape_string($conn, $_POST['pName']);
     $p_price = floatval($_POST['pPrice']);
     $p_code = mysqli_real_escape_string($conn, $_POST['pCode']);
+    $p_qty = intval($_POST['pQty']);
     $current_image = $_POST['current_image'];
     
     $target_file = $current_image; // Mặc định giữ ảnh cũ
@@ -46,6 +47,7 @@ if(isset($_POST['update_menu'])) {
         $update_query = "UPDATE product SET 
             product_name = '$p_name', 
             product_price = '$p_price', 
+            product_qty = '$p_qty',
             product_code = '$p_code', 
             product_image = '$target_file' 
             WHERE product_id = $id";
@@ -96,7 +98,7 @@ render_admin_header('Sửa Món ăn');
             <!-- Xem trước ảnh -->
             <div style="grid-column: span 2; text-align: center; margin-bottom: 1rem;">
                 <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Hình ảnh hiện tại</label>
-                <img src="../<?php echo str_replace('image/', 'assets/img/', str_replace('\\', '/', htmlspecialchars($product['product_image']))); ?>" alt="Current Image" 
+                <img src="../<?php echo str_replace('\\', '/', htmlspecialchars($product['product_image'])); ?>" alt="Current Image" 
                      style="width: 150px; height: 150px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
             </div>
 
@@ -116,8 +118,15 @@ render_admin_header('Sửa Món ăn');
 
             <!-- Giá tiền -->
             <div>
-                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Giá tiền ($)</label>
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Giá tiền</label>
                 <input type="number" min="1" step="0.01" name="pPrice" value="<?php echo $product['product_price']; ?>" required
+                       style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none; font-family: inherit;">
+            </div>
+
+            <!-- Tồn kho -->
+            <div>
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Số lượng tồn kho</label>
+                <input type="number" min="0" name="pQty" value="<?php echo $product['product_qty']; ?>" required
                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none; font-family: inherit;">
             </div>
 

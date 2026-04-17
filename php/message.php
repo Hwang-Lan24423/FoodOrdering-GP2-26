@@ -1,6 +1,6 @@
 <?php
 // connecting to database
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 // $conn = mysqli_connect("localhost", "root", "", "cartsystem", "3308") or die("Database Error");
 
 // getting user message through ajax

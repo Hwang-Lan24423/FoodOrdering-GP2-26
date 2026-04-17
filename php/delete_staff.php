@@ -1,7 +1,7 @@
 <?php
 // Bắt đầu session và gọi cấu hình database
 session_start();
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 
 // Kiểm tra xem có nhận được ID của nhân viên để xóa hay không
 if(isset($_GET['id'])) {

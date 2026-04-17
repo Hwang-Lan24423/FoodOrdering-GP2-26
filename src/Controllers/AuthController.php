@@ -64,20 +64,19 @@ class AuthController {
 
             $sql = "INSERT INTO users (username, email, contact, address, gender, verified, token, password, role) VALUES (?,?,?,?,?,?,?,?,?)";
             $stmt = $this->db->prepare($sql);
-            $stmt->bind_param('ssssisssi', $data['username'], $data['email'], $data['contact'], $data['address'], $data['gender'], $verified, $token, $password, $role);
+            $stmt->bind_param('sssssissi', $data['username'], $data['email'], $data['contact'], $data['address'], $data['gender'], $verified, $token, $password, $role);
             
             if ($stmt->execute()) {
                 $user_id = $this->db->insert_id;
-                $user = array(
-                    'id' => $user_id,
-                    'username' => $data['username'],
-                    'email' => $data['email'],
-                    'verified' => 0,
-                    'role' => $role
-                );
-                $this->setUserSession($user);
-                $this->emailController->sendVerificationEmail($data['email'], $token, $this->getLoginPath($role));
-                return array('success' => true, 'redirect' => $this->getRedirectPath($role));
+                
+                // Remove auto-login. User must verify email first.
+                // $this->setUserSession($user);
+                
+                if ($this->emailController->sendVerificationEmail($data['email'], $token, 'index.php')) {
+                    return array('success' => true, 'redirect' => 'pending_verification.php');
+                } else {
+                    $errors['email'] = "Đăng ký thành công nhưng không thể gửi email xác thực. Vui lòng liên hệ hỗ trợ.";
+                }
             } else {
                 $errors['db'] = "Database error";
             }
@@ -105,11 +104,65 @@ class AuthController {
             if ($stmt->execute()) {
                 $this->setUserSession($user);
                 $_SESSION['verified'] = 1;
-                header('location: ' . $this->getRedirectPath($role));
+                $_SESSION['message'] = "Tài khoản của bạn đã được xác thực thành công!";
+                header('location: index.php');
                 exit();
             }
         }
         return false;
+    }
+
+    /**
+     * @param string $email
+     * @return array
+     */
+    public function forgotPassword($email) {
+        $errors = array();
+        if (empty($email)) {
+            $errors['email'] = "Email required";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = "Email address is invalid";
+        }
+
+        if (count($errors) === 0) {
+            $sql = "SELECT * FROM users WHERE email=? LIMIT 1";
+            $stmt = $this->db->prepare($sql);
+            $stmt->bind_param('s', $email);
+            $stmt->execute();
+            $user = $stmt->get_result()->fetch_assoc();
+
+            if ($user) {
+                $token = $user['token'];
+                if ($this->emailController->sendPasswordResetLink($email, $token, 'index.php')) {
+                    return array('success' => true, 'redirect' => 'password_message.php');
+                } else {
+                    $errors['email'] = "Could not send recovery email. Please try again later.";
+                }
+            } else {
+                $errors['email'] = "User not found with this email";
+            }
+        }
+        return array('success' => false, 'errors' => $errors);
+    }
+
+    public function updatePassword($password, $passwordConf, $email) {
+        $errors = array();
+        if (empty($password)) $errors['password'] = "Password required";
+        if ($password !== $passwordConf) $errors['password'] = "Passwords do not match";
+
+        if (count($errors) === 0) {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            $sql = "UPDATE users SET password=? WHERE email=?";
+            $stmt = $this->db->prepare($sql);
+            $stmt->bind_param('ss', $hashedPassword, $email);
+            if ($stmt->execute()) {
+                $role = $_SESSION['role'] ?? 1;
+                return array('success' => true, 'redirect' => $this->getLoginPath($role));
+            } else {
+                $errors['db'] = "Database error: failed to update password";
+            }
+        }
+        return array('success' => false, 'errors' => $errors);
     }
 
     private function setUserSession($user) {
@@ -124,7 +177,7 @@ class AuthController {
         switch($role) {
             case 3: return 'admin_dashboard.php';
             case 2: return 'staff_view.php';
-            default: return 'index1.php';
+            default: return 'menu_milktea.php';
         }
     }
 

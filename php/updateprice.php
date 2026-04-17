@@ -1,6 +1,6 @@
 <?php 
 include("staffsession.php");
-require 'config.php'; 
+require_once __DIR__ . '/../config/database.php'; 
 
 $category = isset($_GET['category']) ? $_GET['category'] : 'all';
 $search = isset($_POST['searchBtn']) ? mysqli_real_escape_string($conn, $_POST['product_name']) : '';
@@ -332,7 +332,39 @@ $result = mysqli_query($conn, $sql);
 </head>
 <body>
     
-    <?php include("header8.php"); ?>
+    <!-- Modern Staff Navbar -->
+    <nav class="staff-navbar">
+        <a href="staff_view.php" class="navbar-brand">
+            <div class="brand-icon">
+                <i data-lucide="utensils-crossions" style="width: 20px; height: 20px;"></i>
+            </div>
+            <span>Staff Dashboard</span>
+        </a>
+
+        <div class="navbar-links">
+            <a href="staff_view.php" class="nav-link-item">
+                <i data-lucide="shopping-bag" style="width: 18px;"></i> Đơn hàng
+            </a>
+            <a href="staff_menu.php" class="nav-link-item active">
+                <i data-lucide="cake" style="width: 18px;"></i> Thực đơn
+            </a>
+            <a href="staff_inventory.php" class="nav-link-item">
+                <i data-lucide="package" style="width: 18px;"></i> Kho hàng
+            </a>
+            <a href="staff_analytics.php" class="nav-link-item">
+                <i data-lucide="bar-chart-3" style="width: 18px;"></i> Thống kê
+            </a>
+            <a href="chatbot.php" class="nav-link-item">
+                <i data-lucide="message-square" style="width: 18px;"></i> Chatbot
+            </a>
+            <a href="staff_tickets.php" class="nav-link-item">
+                <i data-lucide="help-circle" style="width: 18px;"></i> Hỗ trợ
+            </a>
+            <a href="stafflogout.php" onclick="return confirm('Bạn có chắc chắn muốn đăng xuất?')" class="nav-link-item logout-link">
+                <i data-lucide="log-out" style="width: 18px;"></i> Thoát
+            </a>
+        </div>
+    </nav>
 
     <div class="main-content">
         <div class="page-header">

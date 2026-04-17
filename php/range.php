@@ -1,5 +1,5 @@
 <?php
-include 'config.php';
+require_once __DIR__ . '/../config/database.php';
 
 if(isset($_POST["From"], $_POST["to"])) {
     $From = mysqli_real_escape_string($conn, $_POST["From"]);

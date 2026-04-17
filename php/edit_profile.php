@@ -1,6 +1,6 @@
 <?php
 include("session(staffadmin).php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 $id = $_SESSION['id'];

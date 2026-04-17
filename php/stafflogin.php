@@ -1,4 +1,4 @@
-<?php require_once 'authController1.php'; ?>
+<?php require_once 'authController.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -224,7 +224,7 @@
                 </div>
             </div>
             
-            <button type="submit" name="login-btn" class="btn-primary">
+            <button type="submit" name="staff-login-btn" class="btn-primary">
                 Login <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
             </button>
             

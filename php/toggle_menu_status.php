@@ -1,6 +1,6 @@
 <?php
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 
 if(isset($_POST['id']) && isset($_POST['new_status'])) {
     $id = intval($_POST['id']);

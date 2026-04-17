@@ -24,7 +24,7 @@
   </script>
   
   <!-- Brand -->
-  <a class="navbar-brand" href="index1.php">Bake n Take Support Ticket</a>
+  <a class="navbar-brand" href="menu_milktea.php">Bake n Take Support Ticket</a>
 
   <!-- Toggler/collapsibe Button -->
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
@@ -35,10 +35,10 @@
   <div class="collapse navbar-collapse" id="collapsibleNavbar">
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
-        <a class="nav-link" href="index2.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
+        <a class="nav-link" href="menu_milktea.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="index1.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
+        <a class="nav-link" href="menu_cakes.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="checkout.php">Checkout &nbsp;<i class="fa fa-credit-card"></i></a>
@@ -49,16 +49,19 @@
       <li class="nav-item">
         <a class="nav-link" href="orderhistory.php">History &nbsp;<i class="fas fa-book"></i></a>
       </li>
+      <li class="nav-item">
+        <a class="nav-link" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
+      </li>
       <div class="dropdown">
-    <button type="button" class="btn btn-dark dropdown-toggle" data-toggle="dropdown">
-      Ticket &nbsp;<i class="fas fa-comments"></i>
-    </button>
-    <div class="dropdown-menu">
-      <a class="dropdown-item" href="#">All Tickets</a>
-      <a class="dropdown-item" href="#">Open Tickets</a>
-      <a class="dropdown-item" href="#">Closed Tickets</a>
-    </div>
-  </div>
+        <button type="button" class="btn btn-dark dropdown-toggle" data-toggle="dropdown">
+          Ticket &nbsp;<i class="fas fa-comments"></i>
+        </button>
+        <div class="dropdown-menu">
+          <a class="dropdown-item" href="#">All Tickets</a>
+          <a class="dropdown-item" href="#">Open Tickets</a>
+          <a class="dropdown-item" href="#">Closed Tickets</a>
+        </div>
+      </div>
       <li class="nav-item">
         <a href="index.php?logout=1" onclick="return confirm('Are you sure you want to logout?');" class="nav-link">Logout &nbsp;<i class="fas fa-sign-out-alt"></i></a>   
       </li>

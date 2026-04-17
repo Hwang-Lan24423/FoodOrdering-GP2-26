@@ -120,20 +120,19 @@
   <div class="collapse navbar-collapse" id="collapsibleNavbar">
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
-        <a class="nav-link" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
+        <a class="nav-link" href="menu_milktea.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="index2.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
+        <a class="nav-link" href="menu_cakes.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="index1.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
-      </li>
-     
       <li class="nav-item">
         <a class="nav-link active" href="cart.php">Cart &nbsp;<i class="fas fa-shopping-cart"></i> <span id="cart-item" class="badge badge-danger"></span></a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="orderhistory.php">History &nbsp;<i class="fas fa-book"></i></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
       </li>
       <li class="nav-item">
       <a href="index.php?logout=1" onclick="return confirm('Are you sure you want to logout?');" class="nav-link">Logout &nbsp;<i class="fas fa-sign-out-alt"></i></a>    
@@ -167,15 +166,16 @@
                                 <th></th> <!-- Image -->
                                 <th>Giá</th>
                                 <th>Số lượng</th>
+                                <th>Ghi chú</th>
                                 <th>Thành tiền</th>
                                 <th></th> <!-- Action -->
                             </tr>
                         </thead>
                         <tbody>
                             <?php 
-                            require 'config.php';
+                            require_once __DIR__ . '/../config/database.php';
                             $puserid = $_SESSION["id"];
-                            $stmt = $conn->prepare("SELECT c.*, p.product_name, p.product_image, p.product_price FROM cart c JOIN product p ON c.product_id = p.product_id WHERE c.userid=$puserid order by c.id ASC");
+                            $stmt = $conn->prepare("SELECT c.*, p.product_name, p.product_image, p.product_price, p.product_qty FROM cart c JOIN product p ON c.product_id = p.product_id WHERE c.userid=$puserid order by c.id ASC");
                             $stmt->execute();
                             $result = $stmt->get_result();
                             $grand_total = 0;
@@ -193,7 +193,10 @@
                                     <?= number_format($row['product_price'], 0, ',', '.');?>₫
                                 </td>
                                 <td>
-                                    <input type="number" name="qty" class="form-control cart-qty-input itemQty mx-auto" min="1" value="<?= $row['qty']?>">
+                                    <input type="number" name="qty" class="form-control cart-qty-input itemQty mx-auto" min="1" max="<?= $row['product_qty']?>" value="<?= $row['qty']?>">
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control itemNote mx-auto" value="<?= htmlspecialchars($row['notes']??'')?>" placeholder="Ít đá, không đường..." style="font-size: 0.85rem; max-width: 150px;">
                                 </td>
                                 <td class="font-weight-bold text-primary">
                                     <?= number_format($row['total_price'], 0, ',', '.');?>₫
@@ -223,7 +226,7 @@
                             <a href="checkout.php" class="btn-indigo w-100 justify-content-center py-3">
                                 <i data-lucide="credit-card" style="width: 20px; height: 20px;"></i> Tiến hành thanh toán
                             </a>
-                            <a href="index1.php" class="btn btn-link text-center mt-2" style="color: #64748b; text-decoration: none;">
+                            <a href="menu_milktea.php" class="btn btn-link text-center mt-2" style="color: #64748b; text-decoration: none;">
                                 <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Tiếp tục mua hàng
                             </a>
                         </div>
@@ -234,7 +237,7 @@
             <div class="text-center py-5">
                 <i data-lucide="shopping-bag" style="width: 64px; height: 64px; color: #cbd5e1; margin-bottom: 1.5rem;"></i>
                 <h4 style="color: #64748b;">Giỏ hàng của bạn đang trống</h4>
-                <a href="index1.php" class="btn-indigo mt-3 px-5">Bắt đầu mua sắm ngay</a>
+                <a href="menu_milktea.php" class="btn-indigo mt-3 px-5">Bắt đầu mua sắm ngay</a>
             </div>
             <?php endif; ?>
         </div>
@@ -262,18 +265,35 @@
                     location.reload(true);
                 }
                 else {
-                location.reload(true);
-                
                 $.ajax({
                     url: 'action.php',
                     method: 'post',
                     cache: false,
                     data: {qty:qty,pid:pid,pprice:pprice},
                     success: function(response){
-                        console.log(response);
+                        if(response.indexOf('error_stock:') !== -1) {
+                            var errMsg = response.split('error_stock:')[1];
+                            alert(errMsg.trim());
+                        }
+                        location.reload(true);
                     }
                 });
                 }
+            });
+
+            $(".itemNote").on('change', function(){
+                var $el = $(this).closest('tr');
+                var pid = $el.find(".pid").val();
+                var note = $(this).val();
+                
+                $.ajax({
+                    url: 'action.php',
+                    method: 'post',
+                    data: {pid:pid, note:note, update_note:1},
+                    success: function(response){
+                        // Ghi chú đã tự động được lưu
+                    }
+                });
             });
        
         load_cart_item_number();
