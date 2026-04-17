@@ -1,6 +1,6 @@
 <?php  
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 // Truy vấn lấy danh sách nhân viên (role = 2)
@@ -23,7 +23,7 @@ render_admin_header('Staff Management');
             <i data-lucide="users" style="width: 24px;"></i>
         </div>
         <div class="stat-info">
-            <div class="label">Tổng nhân viên</div>
+            <div class="label">Total Staff</div>
             <div class="value"><?php echo $total_staff; ?></div>
         </div>
     </div>
@@ -55,17 +55,26 @@ render_admin_header('Staff Management');
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
         <h2 style="font-size: 1.25rem;">Danh sách nhân viên</h2>
         
-        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <!-- Ô tìm kiếm -->
-            <div style="display: flex; align-items: center; gap: 0.75rem; background: #f1f5f9; padding: 0.5rem 1rem; border-radius: 0.5rem;">
-                <i data-lucide="search" style="width: 18px; color: var(--text-muted);"></i>
-                <input type="text" name="search" id="search_text" 
-                       style="border: none; background: transparent; outline: none; font-size: 0.95rem; width: 250px;" 
-                       placeholder="Tìm kiếm theo ID, Tên hoặc Vị trí">
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <!-- Ô tìm kiếm thiết kế mới -->
+            <div class="search-box-wrapper" style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="position: relative; display: flex; align-items: center;">
+                    <i data-lucide="search" style="position: absolute; left: 1rem; width: 18px; color: var(--text-muted); pointer-events: none;"></i>
+                    <input type="text" name="search" id="search_text" 
+                           style="padding: 0.75rem 1rem 0.75rem 3rem; border: 1px solid var(--border-color); background: #f8fafc; border-radius: 0.75rem; outline: none; font-size: 0.9rem; width: 280px; transition: all 0.2s; box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);" 
+                           placeholder="Tìm theo ID, Tên hoặc Vị trí..."
+                           onfocus="this.style.borderColor='var(--primary-color)'; this.style.background='white'; this.style.boxShadow='0 0 0 4px rgba(99, 102, 241, 0.1)';"
+                           onblur="this.style.borderColor='var(--border-color)'; this.style.background='#f8fafc'; this.style.boxShadow='inset 0 1px 2px rgba(0,0,0,0.02)';"
+                    >
+                </div>
+                <!-- Nút Tìm kiếm mới -->
+                <button type="button" id="search_btn" class="btn btn-primary" style="height: 45px; padding: 0 1.5rem; border-radius: 0.75rem;">
+                    Tìm kiếm
+                </button>
             </div>
             
             <!-- Nút thêm nhân viên -->
-            <a href="add_staff.php" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #fff; white-space: nowrap;">
+            <a href="add_staff.php" class="btn btn-primary">
                 <i data-lucide="user-plus" style="width: 18px;"></i> Thêm nhân viên
             </a>
         </div>
@@ -136,20 +145,31 @@ render_admin_header('Staff Management');
 
 <script type="text/javascript">
      $(document).ready(function(){
-          // Xử lý sự kiện khi gõ vào ô tìm kiếm
-          $("#search_text").keyup(function(){
-               var search = $(this).val();
+          function performSearch() {
+               var search = $("#search_text").val();
                $.ajax({
-                    url:'action_staff_search.php',
-                    method: 'post',
-                    data:{query:search},
-                    success:function(response){
-                         // Cập nhật lại phần thân bảng (tbody) với dữ liệu mới
+                    url: 'action_staff_search.php',
+                    method: 'POST',
+                    data: {query: search},
+                    success: function(response){
                          $("#table-data tbody").html(response);
-                         // Gọi lại hàm tạo icon của Lucide sau khi tải AJAX
-                         lucide.createIcons();
+                         if(typeof lucide !== 'undefined') {
+                              lucide.createIcons();
+                         }
                     }
                });
+          }
+
+          // Xử lý sự kiện khi nhấn nút Tìm kiếm
+          $("#search_btn").on("click", function(){
+               performSearch();
+          });
+
+          // Hỗ trợ nhấn phím Enter để tìm kiếm
+          $("#search_text").on("keypress", function(e){
+               if(e.which == 13) {
+                    performSearch();
+               }
           });
      });
 </script>

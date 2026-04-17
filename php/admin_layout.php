@@ -21,6 +21,11 @@ function render_admin_header($title = 'Admin Panel') {
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
+    <!-- Dependencies (jQuery & DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+    
     <!-- Styles -->
     <style>
         :root {
@@ -194,12 +199,15 @@ function render_admin_header($title = 'Admin Panel') {
             <div class="brand-logo">
                 <i data-lucide="utensils-crossions" style="width: 20px; height: 20px; color: white;"></i>
             </div>
-            <span>Admin Console</span>
+            <span>Admin Dashboard</span>
         </a>
 
         <nav class="sidebar-nav">
             <a href="admin_dashboard.php" class="nav-item <?php echo ($current_page == 'admin_dashboard.php') ? 'active' : ''; ?>">
                 <i data-lucide="layout-dashboard"></i> Overview
+            </a>
+            <a href="admin_orders.php" class="nav-item <?php echo ($current_page == 'admin_orders.php') ? 'active' : ''; ?>">
+                <i data-lucide="shopping-bag"></i> Orders
             </a>
             <a href="admin_menu.php" class="nav-item <?php echo ($current_page == 'admin_menu.php') ? 'active' : ''; ?>">
                 <i data-lucide="cake"></i> Menu Management
@@ -207,11 +215,17 @@ function render_admin_header($title = 'Admin Panel') {
             <a href="admin_inventory.php" class="nav-item <?php echo ($current_page == 'admin_inventory.php') ? 'active' : ''; ?>">
                 <i data-lucide="package"></i> Inventory
             </a>
+            <a href="customer_management.php" class="nav-item <?php echo ($current_page == 'customer_management.php' || strpos($current_page, 'customer') !== false) ? 'active' : ''; ?>">
+                <i data-lucide="users-round"></i> Customer Management
+            </a>
             <a href="staff_management.php" class="nav-item <?php echo (strpos($current_page, 'staff') !== false) ? 'active' : ''; ?>">
                 <i data-lucide="users"></i> Staff Management
             </a>
-            <a href="cakesales.php" class="nav-item <?php echo ($current_page == 'cakesales.php') ? 'active' : ''; ?>">
+            <a href="product_sales.php" class="nav-item <?php echo ($current_page == 'product_sales.php') ? 'active' : ''; ?>">
                 <i data-lucide="bar-chart-3"></i> Sales Reports
+            </a>
+            <a href="profit.php" class="nav-item <?php echo ($current_page == 'profit.php') ? 'active' : ''; ?>">
+                <i data-lucide="trending-up"></i> Revenue Analytics
             </a>
             <a href="admin_profile.php" class="nav-item <?php echo ($current_page == 'admin_profile.php') ? 'active' : ''; ?>">
                 <i data-lucide="user-cog"></i> My Profile

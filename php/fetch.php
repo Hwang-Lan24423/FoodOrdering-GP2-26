@@ -1,6 +1,6 @@
 <?php
 //fetch.php
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 $connect = $conn;
 $columns = array('id', 'time', 'original', 'watermelon', 'mango', 'blueberry', 'apricot' , 'matcha', 'horlicks', 'chocolate', 'taro', 'roasted', 'strawberry');
 

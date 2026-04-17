@@ -78,4 +78,27 @@ if (isset($_POST['admin-login-btn'])) {
         $errors = $result['errors'];
     }
 }
+
+// FORGOT PASSWORD
+if (isset($_POST['forgot-password'])) {
+    $result = $auth->forgotPassword($_POST['email']);
+    if ($result['success']) {
+        header('location: ' . $result['redirect']);
+        exit();
+    } else {
+        $errors = $result['errors'];
+    }
+}
+
+// RESET PASSWORD
+if (isset($_POST['reset-password-btn'])) {
+    $result = $auth->updatePassword($_POST['password'], $_POST['passwordConf'], $_SESSION['email']);
+    if ($result['success']) {
+        $_SESSION['message'] = "Password has been reset successfully!";
+        header('location: ' . $result['redirect']);
+        exit();
+    } else {
+        $errors = $result['errors'];
+    }
+}
 ?>

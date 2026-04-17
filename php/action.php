@@ -1,8 +1,8 @@
 <?php
     session_start();
-    require 'config.php';
+    require_once __DIR__ . '/../config/database.php';
 
-    if(isset($_POST['pid'])){
+    if(isset($_POST['pid']) && isset($_POST['pname'])){
         $pid = $_POST['pid'];
         $pname = $_POST['pname'];
         $pprice = $_POST['pprice'];
@@ -19,15 +19,35 @@
         $existing_pid = $r ? $r['product_id'] : null;
 
         if(!$existing_pid){
-            $query = $conn->prepare("INSERT INTO cart (product_id, product_name, product_price, product_image, qty, total_price, product_code, userid) VALUES (?,?,?,?,?,?,?,?)");
-            $query->bind_param("isssissi",$pid, $pname, $pprice, $pimage, $pqty, $pprice, $pcode, $puserid);
-            $query->execute();
+            $stmt_stock = $conn->prepare("SELECT product_qty, status FROM product WHERE product_id=?");
+            $stmt_stock->bind_param("i", $pid);
+            $stmt_stock->execute();
+            $res_stock = $stmt_stock->get_result();
+            $stock = 0;
+            $status = 'Available';
+            if($res_stock->num_rows > 0) {
+                $row_stock = $res_stock->fetch_assoc();
+                $stock = $row_stock['product_qty'];
+                $status = $row_stock['status'];
+            }
 
-            echo'<div class="alert alert-success alert-dismissible mt-2">
-                    <button type="button" class="close" 
-                        data-dismiss="alert">&times;</button>
-                    <strong>Item added to your cart!</strong> 
-                </div>';
+            if ($status === 'Sold Out' || $stock < 1) {
+                echo'<div class="alert alert-danger alert-dismissible mt-2">
+                        <button type="button" class="close" 
+                            data-dismiss="alert">&times;</button>
+                        <strong>Mặt hàng này hiện đang hết</strong> 
+                    </div>';
+            } else {
+                $query = $conn->prepare("INSERT INTO cart (product_id, product_name, product_price, product_image, qty, total_price, product_code, userid) VALUES (?,?,?,?,?,?,?,?)");
+                $query->bind_param("isssissi",$pid, $pname, $pprice, $pimage, $pqty, $pprice, $pcode, $puserid);
+                $query->execute();
+
+                echo'<div class="alert alert-success alert-dismissible mt-2">
+                        <button type="button" class="close" 
+                            data-dismiss="alert">&times;</button>
+                        <strong>Item added to your cart!</strong> 
+                    </div>';
+            }
         }
         else{
             echo'<div class="alert alert-danger alert-dismissible mt-2">
@@ -76,7 +96,7 @@
         $stmt = $conn->prepare("DELETE FROM cart WHERE userid=?");
         $stmt->bind_param("i", $puserid);
         $stmt->execute();
-        header('location:index1.php');
+        header('location:menu_milktea.php');
 
     }
 
@@ -87,11 +107,40 @@
         $pid = $_POST['pid'];
         $pprice = $_POST['pprice'];
 
+        $stmt_stock = $conn->prepare("SELECT product_qty FROM product WHERE product_id=?");
+        $stmt_stock->bind_param("i", $pid);
+        $stmt_stock->execute();
+        $res_stock = $stmt_stock->get_result();
+        $stock = 0;
+        if($res_stock->num_rows > 0) {
+            $row_stock = $res_stock->fetch_assoc();
+            $stock = $row_stock['product_qty'];
+        }
+
+        if($qty > $stock) {
+            echo "error_stock:Sản phẩm này chỉ còn $stock phần trong kho!";
+            exit();
+        }
+
         $tprice = $qty*$pprice; 
 
         $stmt = $conn->prepare("UPDATE cart SET qty=?, total_price=? WHERE product_id=?");
         $stmt->bind_param("isi",$qty,$tprice,$pid);
         $stmt->execute();
+        
+        echo "success";
+    }
+
+    if(isset($_POST['update_note'])){
+        $note = $_POST['note'];
+        $pid = $_POST['pid'];
+        
+        $stmt = $conn->prepare("UPDATE cart SET notes=? WHERE product_id=?");
+        $stmt->bind_param("si", $note, $pid);
+        $stmt->execute();
+        
+        echo "success";
+        exit();
     }
 
     if(isset($_POST['action']) && isset($_POST['action'])== 'order'){
@@ -100,6 +149,7 @@
         $phone = $_POST['phone'];
         $address = $_POST['address'];
         $products = $_POST['products'];
+        $note = $_POST['note'] ?? ''; // Nhận ghi chú mới
         $grand_total = $_POST['grand_total'];
         $pmode = $_POST['pmode'];
         $puserid = $_SESSION["id"];
@@ -107,8 +157,8 @@
 
         mysqli_begin_transaction($conn);
         try {
-            $stmt = $conn->prepare("INSERT INTO orders (name,email,phone,address,pmode,products,amount_paid,userid)VALUES(?,?,?,?,?,?,?,?)");
-            $stmt->bind_param("ssssssss", $name,$email,$phone,$address,$pmode,$products,$grand_total,$puserid);
+            $stmt = $conn->prepare("INSERT INTO orders (name,email,phone,address,pmode,products,note,amount_paid,userid)VALUES(?,?,?,?,?,?,?,?,?)");
+            $stmt->bind_param("sssssssss", $name,$email,$phone,$address,$pmode,$products,$note,$grand_total,$puserid);
             if(!$stmt->execute()) { throw new Exception('Order Failed'); }
             
             $order_id = $conn->insert_id;
@@ -144,12 +194,13 @@
                     </div>
                     <div class="pt-3 mt-3" style="border-top: 1px dashed #e2e8f0;">
                          <span style="display: block; color: #94a3b8; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Sản phẩm</span>
-                         <p style="color: #475569; font-size: 0.95rem; line-height: 1.5; margin: 0;">' . htmlspecialchars($products) . '</p>
+                         <p style="color: #475569; font-size: 0.95rem; line-height: 1.5; margin: 0; font-weight: 600;">' . htmlspecialchars($products) . '</p>
+                         ' . (!empty($note) ? '<span style="display: block; color: #94a3b8; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1rem; margin-bottom: 0.5rem;">Ghi chú</span><p style="color: #e11d48; font-size: 0.9rem; font-style: italic; margin: 0;">' . htmlspecialchars($note) . '</p>' : '') . '
                     </div>
                 </div>
 
                 <div class="d-flex flex-column" style="gap: 12px;">
-                    <a href="index1.php" class="btn-indigo w-100 justify-content-center py-2 shadow-sm text-decoration-none">
+                    <a href="menu_milktea.php" class="btn-indigo w-100 justify-content-center py-2 shadow-sm text-decoration-none">
                         <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i> Tiếp tục mua sắm
                     </a>
                     <a href="orderhistory.php" class="btn-card-update py-2 text-decoration-none" style="background: white;">

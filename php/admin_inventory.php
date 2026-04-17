@@ -1,6 +1,6 @@
 <?php
 include("session(staffadmin).php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 // Same DB variable name as original
@@ -10,7 +10,19 @@ $status = "";
 if(isset($_POST['new']) && $_POST['new']==1){
     $quantity = mysqli_real_escape_string($con, $_POST['quantity']);
     $item = mysqli_real_escape_string($con, $_POST['item']);
-    $ins_query = "insert into inventory (`quantity`,`item`) values ('$quantity','$item')";
+    
+    // Default image if none uploaded
+    $image_path = 'assets/img/670165975_p12.jpg'; 
+    if(isset($_FILES['image']) && $_FILES['image']['error'] == 0){
+        $target_dir = "../assets/img/";
+        $file_name = time() . "_" . basename($_FILES["image"]["name"]);
+        $target_file = $target_dir . $file_name;
+        if(move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)){
+            $image_path = "assets/img/" . $file_name;
+        }
+    }
+    
+    $ins_query = "insert into inventory (`quantity`,`item`, `image`) values ('$quantity','$item', '$image_path')";
     if(mysqli_query($con, $ins_query)) {
         $status = "New Record Inserted Successfully.";
     } else {
@@ -25,7 +37,7 @@ render_admin_header('Inventory Management');
     <!-- Insert Form -->
     <div class="card">
         <h3 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Insert New Record</h3>
-        <form name="form" method="post" action=""> 
+        <form name="form" method="post" action="" enctype="multipart/form-data"> 
             <input type="hidden" name="new" value="1" />
             <div style="margin-bottom: 1.25rem;">
                 <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Item Quantity</label>
@@ -33,11 +45,16 @@ render_admin_header('Inventory Management');
                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none;" 
                        placeholder="e.g. 100" required>
             </div>
-            <div style="margin-bottom: 1.5rem;">
+            <div style="margin-bottom: 1.25rem;">
                 <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Item Name</label>
                 <input type="text" name="item" 
                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none;" 
                        placeholder="e.g. Flour Pack" required>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Item Image</label>
+                <input type="file" name="image" accept="image/*"
+                       style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; font-size: 0.875rem;">
             </div>
             <button type="submit" name="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">
                 <i data-lucide="plus-circle" style="width:18px; margin-right: 0.5rem; vertical-align: middle;"></i> Add Item
@@ -57,7 +74,8 @@ render_admin_header('Inventory Management');
             <table id="inventory-table" class="modern-table">
                 <thead>
                     <tr>
-                        <th>S.No</th>
+                        <th style="width: 50px;">NO</th>
+                        <th style="width: 60px;">IMG</th>
                         <th>Quantity</th>
                         <th>Item</th>
                         <th style="text-align: right;">Actions</th>
@@ -71,6 +89,10 @@ render_admin_header('Inventory Management');
                     while($row = mysqli_fetch_assoc($result)): ?>
                     <tr>
                         <td style="color: var(--text-muted);">#<?php echo $count; ?></td>
+                        <td>
+                            <img src="../<?php echo htmlspecialchars($row["image"]); ?>" alt="item" 
+                                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+                        </td>
                         <td style="font-weight: 600;"><?php echo $row["quantity"]; ?></td>
                         <td><?php echo $row["item"]; ?></td>
                         <td style="text-align: right;">

@@ -1,14 +1,14 @@
 <?php
 // Gọi tệp cấu hình cơ sở dữ liệu
-include 'config.php';
+require_once __DIR__ . '/../config/database.php';
 $output='';
 
 // Kiểm tra xem có nhận được chuỗi tìm kiếm từ AJAX không
 if(isset($_POST['query'])){
     $search = $_POST['query'];
     // Tìm kiếm khách hàng theo ID hoặc Tên (chỉ lấy tài khoản khách hàng role = 1)
-    $stmt = $conn->prepare("SELECT * FROM users WHERE (id LIKE CONCAT('%',?,'%') OR username LIKE CONCAT('%',?,'%')) AND role = 1 ORDER BY id ASC");
-    $stmt->bind_param("ss", $search, $search);
+    $stmt = $conn->prepare("SELECT * FROM users WHERE (id LIKE CONCAT('%',?,'%') OR username LIKE CONCAT('%',?,'%') OR email LIKE CONCAT('%',?,'%')) AND role = 1 ORDER BY id ASC");
+    $stmt->bind_param("sss", $search, $search, $search);
 }
 else{
     // Mặc định lấy danh sách tất cả khách hàng
@@ -20,11 +20,19 @@ $result = $stmt->get_result();
 // Nếu tìm thấy kết quả
 if($result->num_rows > 0){
     while($row = $result->fetch_assoc()){
-        // Tạo HTML cho mỗi dòng kết quả tương tự như trong file customerprofile.php
+        // Tạo HTML cho mỗi dòng kết quả
+        $joined_date = date('d/m/Y', strtotime($row['joined']));
+        $contact = htmlspecialchars($row['contact'] ?? '-');
+        $email = htmlspecialchars($row['email']);
+        $username = htmlspecialchars($row['username']);
+        
         $output .= "
         <tr>
             <td>#".$row['id']."</td>
-            <td style='font-weight: 500;'>".$row['username']."</td>  
+            <td style='font-weight: 500;'>".$username."</td>  
+            <td style='color: var(--text-muted);'>".$email."</td>
+            <td>".$contact."</td>
+            <td>".$joined_date."</td>
             <td style='text-align: right;'>
                 <div style='display: flex; justify-content: flex-end; gap: 0.5rem;'>
                     <!-- Nút Xem chi tiết (Xanh dương) -->
@@ -47,6 +55,6 @@ if($result->num_rows > 0){
 }
 else {
     // Nếu không tìm thấy kết quả
-    echo "<tr><td colspan='3' style='text-align:center;'>Không tìm thấy hồ sơ nào!</td></tr>";
+    echo "<tr><td colspan='6' style='text-align:center; padding: 2rem; color: var(--text-muted);'>Không tìm thấy hồ sơ nào!</td></tr>";
 }
 ?>

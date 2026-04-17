@@ -1,7 +1,7 @@
 <?php
 // Bắt đầu session và gọi cấu hình
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 $msg = '';
@@ -40,7 +40,7 @@ if(isset($_GET['id'])) {
 } elseif (isset($_POST['id'])) {
     $id = intval($_POST['id']);
 } else {
-    header('Location: profile.php');
+    header('Location: customer_management.php');
     exit();
 }
 
@@ -51,7 +51,7 @@ $result = mysqli_query($conn, $query);
 if(mysqli_num_rows($result) > 0) {
     $customer = mysqli_fetch_assoc($result);
 } else {
-    echo "<script>alert('Không tìm thấy thông tin khách hàng!'); window.location.href = 'profile.php';</script>";
+    echo "<script>alert('Không tìm thấy thông tin khách hàng!'); window.location.href = 'customer_management.php';</script>";
     exit();
 }
 
@@ -63,7 +63,7 @@ render_admin_header('Chỉnh sửa Khách hàng');
     <!-- Nút quay lại và Tiêu đề -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
         <h3 style="font-size: 1.25rem;">Cập nhật thông tin #<?php echo $customer['id']; ?></h3>
-        <a href="profile.php" class="btn" style="background: #f1f5f9; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main);">
+        <a href="customer_management.php" class="btn" style="background: #f1f5f9; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main);">
             <i data-lucide="arrow-left" style="width: 16px;"></i> Danh sách
         </a>
     </div>
@@ -122,7 +122,7 @@ render_admin_header('Chỉnh sửa Khách hàng');
 
         <!-- Nút lưu -->
         <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-            <a href="profile.php" class="btn" style="background: #f1f5f9; text-decoration: none; color: var(--text-main);">Hủy bỏ</a>
+            <a href="customer_management.php" class="btn" style="background: #f1f5f9; text-decoration: none; color: var(--text-main);">Hủy bỏ</a>
             <button type="submit" name="update_customer" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem;">
                 <i data-lucide="save" style="width: 16px;"></i> Lưu thay đổi
             </button>

@@ -84,20 +84,19 @@ function validate(){
   <div class="collapse navbar-collapse" id="collapsibleNavbar">
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
-        <a class="nav-link active" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
+        <a class="nav-link" href="menu_milktea.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="index2.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
+        <a class="nav-link" href="menu_cakes.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="index1.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
-      </li>
-     
       <li class="nav-item">
         <a class="nav-link" href="cart.php">Cart &nbsp;<i class="fas fa-shopping-cart"></i> <span id="cart-item" class="badge badge-danger"></span></a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="orderhistory.php">History &nbsp;<i class="fas fa-book"></i></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
       </li>
       <li class="nav-item">
       <a href="index.php?logout=1" onclick="return confirm('Are you sure you want to logout?');" class="nav-link">Logout &nbsp;<i class="fas fa-sign-out-alt"></i></a>   
@@ -106,7 +105,7 @@ function validate(){
   </div>
 </nav>
 <?php
-        include("config.php");
+        require_once __DIR__ . '/../config/database.php';
         $id = intval($_GET['id']);
         
 		$sql = "SELECT * FROM users WHERE id=$id";

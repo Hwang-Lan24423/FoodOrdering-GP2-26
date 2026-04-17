@@ -32,7 +32,7 @@ if (!isset($_SESSION['id'])) {
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Custom Auth Styles -->
-    <link rel="stylesheet" href="../css/auth_style.css">
+    <link rel="stylesheet" href="../assets/css/auth_style.css">
 </head>
 <body>
 
@@ -79,7 +79,7 @@ if (!isset($_SESSION['id'])) {
 
         <div class="links-wrapper" style="margin-top: 0;">
             <?php if($_SESSION['verified']): ?>
-                <a href="index1.php" class="btn-primary" style="text-decoration: none;">
+                <a href="menu_milktea.php" class="btn-primary" style="text-decoration: none;">
                     Truy cập trang chủ <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
                 </a>
             <?php endif; ?>

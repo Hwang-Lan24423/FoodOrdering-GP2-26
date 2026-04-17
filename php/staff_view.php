@@ -1,12 +1,38 @@
 <?php 
 include("staffsession.php"); 
-require_once 'config.php';
-require_once 'authController1.php';
+require_once __DIR__ . '/../config/database.php';
+require_once 'authController.php';
 
 // verify the user login token
 if (isset($_GET['token'])) {
     $token = $_GET['token']; 
     verifyUser($token);
+}
+
+// PREPARE DATA FOR STAFF FEATURES
+$status_counts = [
+    'Pending' => 0, 'Received' => 0, 'Preparing' => 0, 
+    'Shipped' => 0, 'Delivered' => 0, 'Cancelled' => 0, 'Total' => 0
+];
+$count_query = mysqli_query($conn, "SELECT order_status, COUNT(*) as c FROM orders GROUP BY order_status");
+if ($count_query) {
+    while($row_c = mysqli_fetch_assoc($count_query)) {
+        $stat = empty($row_c['order_status']) ? 'Pending' : $row_c['order_status'];
+        if (isset($status_counts[$stat])) {
+            $status_counts[$stat] += $row_c['c'];
+        }
+        $status_counts['Total'] += $row_c['c'];
+    }
+}
+$active_filter = $_GET['status'] ?? 'All';
+
+$loyalty_counts = [];
+// Chú ý: CSDL có chứa column userid. Chúng ta truy vấn đếm đơn 'Delivered'
+$loy_q = mysqli_query($conn, "SELECT userid, COUNT(id) as total_orders FROM orders WHERE userid != 0 AND order_status='Delivered' GROUP BY userid");
+if ($loy_q) {
+    while($row_l = mysqli_fetch_assoc($loy_q)) {
+        $loyalty_counts[$row_l['userid']] = $row_l['total_orders'];
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -283,11 +309,144 @@ if (isset($_GET['token'])) {
             border-radius: 1rem;
             border: 2px dashed var(--slate-200);
         }
+
+        /* Nút Tab Status */
+        .status-tab {
+            padding: 0.5rem 1.25rem;
+            background: var(--slate-100);
+            color: var(--slate-600);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+        }
+        .status-tab:hover {
+            background: var(--slate-200);
+            text-decoration: none;
+            color: var(--slate-800);
+        }
+        .status-tab.active {
+            background: #eef2ff;
+            color: var(--primary-indigo);
+            border-color: #c7d2fe;
+            box-shadow: 0 1px 2px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Modern Staff Navbar */
+        .staff-navbar {
+            background: white;
+            border-bottom: 1px solid var(--slate-200);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--slate-900);
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.025em;
+        }
+
+        .brand-icon {
+            background: var(--primary-indigo);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-link-item {
+            text-decoration: none;
+            color: var(--slate-600);
+            padding: 0.6rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link-item:hover {
+            background: var(--slate-50);
+            color: var(--primary-indigo);
+            text-decoration: none;
+        }
+
+        .nav-link-item.active {
+            background: #f5f3ff;
+            color: var(--primary-indigo);
+        }
+
+        .logout-link {
+            color: #ef4444;
+            margin-left: 1rem;
+            border: 1px solid #fee2e2;
+        }
+
+        .logout-link:hover {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
     </style>
 </head>
 <body>
     
-    <?php include("header8.php"); ?>
+    <!-- Modern Staff Navbar -->
+    <nav class="staff-navbar">
+        <a href="staff_view.php" class="navbar-brand">
+            <div class="brand-icon">
+                <i data-lucide="utensils-crossions" style="width: 20px; height: 20px;"></i>
+            </div>
+            <span>Staff Dashboard</span>
+        </a>
+
+        <div class="navbar-links">
+            <a href="staff_view.php" class="nav-link-item active">
+                <i data-lucide="shopping-bag" style="width: 18px;"></i> Đơn hàng
+            </a>
+            <a href="staff_menu.php" class="nav-link-item">
+                <i data-lucide="cake" style="width: 18px;"></i> Thực đơn
+            </a>
+            <a href="staff_inventory.php" class="nav-link-item">
+                <i data-lucide="package" style="width: 18px;"></i> Kho hàng
+            </a>
+            <a href="staff_analytics.php" class="nav-link-item">
+                <i data-lucide="bar-chart-3" style="width: 18px;"></i> Thống kê
+            </a>
+            <a href="chatbot.php" class="nav-link-item">
+                <i data-lucide="message-square" style="width: 18px;"></i> Chatbot
+            </a>
+            <a href="staff_tickets.php" class="nav-link-item">
+                <i data-lucide="help-circle" style="width: 18px;"></i> Hỗ trợ
+            </a>
+            <a href="stafflogout.php" onclick="return confirm('Bạn có chắc chắn muốn đăng xuất?')" class="nav-link-item logout-link">
+                <i data-lucide="log-out" style="width: 18px;"></i> Thoát
+            </a>
+        </div>
+    </nav>
 
     <div class="main-container">
         <!-- Search Section -->
@@ -306,6 +465,17 @@ if (isset($_GET['token'])) {
                     Tìm kiếm
                 </button>
             </form>
+
+            <!-- Status Tabs (Feature 1) -->
+            <div style="display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; border-top: 1px dashed var(--slate-200); padding-top: 1.5rem;">
+                <a href="staff_view.php?status=All" class="status-tab <?= $active_filter=='All' ? 'active' : '' ?>"><i data-lucide="layers" style="width: 14px; margin-right: 4px;"></i>Tất cả (<?= $status_counts['Total'] ?>)</a>
+                <a href="staff_view.php?status=Pending" class="status-tab <?= $active_filter=='Pending' ? 'active' : '' ?>">Chờ nhận (<?= $status_counts['Pending'] ?>)</a>
+                <a href="staff_view.php?status=Received" class="status-tab <?= $active_filter=='Received' ? 'active' : '' ?>">Vừa nhận (<?= $status_counts['Received'] ?>)</a>
+                <a href="staff_view.php?status=Preparing" class="status-tab <?= $active_filter=='Preparing' ? 'active' : '' ?>">Đang làm món (<?= $status_counts['Preparing'] ?>)</a>
+                <a href="staff_view.php?status=Shipped" class="status-tab <?= $active_filter=='Shipped' ? 'active' : '' ?>">Đang giao (<?= $status_counts['Shipped'] ?>)</a>
+                <a href="staff_view.php?status=Delivered" class="status-tab <?= $active_filter=='Delivered' ? 'active' : '' ?>">Hoàn tất (<?= $status_counts['Delivered'] ?>)</a>
+                <a href="staff_view.php?status=Cancelled" class="status-tab <?= $active_filter=='Cancelled' ? 'active' : '' ?>" style="margin-left: auto;">Đã Hủy (<?= $status_counts['Cancelled'] ?>)</a>
+            </div>
         </div>
 
         <!-- Orders List -->
@@ -314,7 +484,15 @@ if (isset($_GET['token'])) {
                 $orderid = mysqli_real_escape_string($conn, $_POST['id']);
                 $sql = "SELECT * FROM orders WHERE id LIKE '%$orderid%' ORDER BY id DESC";
             } else {
-                $sql = "SELECT * FROM orders ORDER BY id DESC";
+                $status_filter = "";
+                if ($active_filter !== 'All') {
+                    if ($active_filter === 'Pending') {
+                        $status_filter = "WHERE order_status = 'Pending' OR order_status = ''";
+                    } else {
+                        $status_filter = "WHERE order_status = '" . mysqli_real_escape_string($conn, $active_filter) . "'";
+                    }
+                }
+                $sql = "SELECT * FROM orders $status_filter ORDER BY id DESC";
             }
             
             $result = mysqli_query($conn, $sql);
@@ -331,27 +509,25 @@ if (isset($_GET['token'])) {
                     if (empty($current_status) || $current_status == 'Pending') {
                         $status_text = "Chưa tiếp nhận";
                         $status_icon = "clock";
-                        $next_btn = '<a href="done.php?id='.$row['id'].'" class="btn-action" onclick="return confirm(\'Xác nhận tiếp nhận đơn này?\')"><i data-lucide="check-circle"></i> Tiếp nhận đơn hàng</a>';
                     } elseif ($current_status == 'Received') {
                         $status_text = "Đã tiếp nhận đơn";
                         $status_icon = "check-circle";
-                        $next_btn = '<a href="done4.php?id='.$row['id'].'" class="btn-action" onclick="return confirm(\'Bắt đầu chế biến món ăn?\')"><i data-lucide="flame"></i> Đang chuẩn bị món</a>';
                     } elseif ($current_status == 'Preparing') {
                         $status_text = "Đang chuẩn bị món";
                         $status_icon = "coffee";
-                        $next_btn = '<a href="done5.php?id='.$row['id'].'" class="btn-action" onclick="return confirm(\'Xác nhận bàn giao cho nhân viên giao hàng?\')"><i data-lucide="truck"></i> Bắt đầu giao hàng</a>';
                     } elseif ($current_status == 'Shipped') {
                         $status_text = "Đang giao hàng";
                         $status_icon = "map-pin";
-                        $next_btn = '<a href="done6.php?id='.$row['id'].'" class="btn-action" onclick="return confirm(\'Xác nhận đơn hàng đã đến tay khách?\')"><i data-lucide="award"></i> Hoàn tất giao hàng</a>';
                     } elseif ($current_status == 'Delivered') {
                         $status_text = "Đã hoàn thành";
                         $status_icon = "star";
-                        $next_btn = '<div class="complete-badge"><i data-lucide="party-popper"></i> Đơn hàng đã hoàn tất</div>';
+                    } elseif ($current_status == 'Cancelled') {
+                        $status_text = "Đã Hủy";
+                        $status_icon = "x-circle";
                     }
                 ?>
-                <div class="order-card">
-                    <a href="done1.php?id=<?= $row['id'] ?>" class="btn-cancel" onclick="return confirm('Đóng đơn hàng #<?= $row['id'] ?>?')">
+                <div class="order-card <?= ($current_status == 'Cancelled') ? 'opacity-50' : '' ?>" id="order-card-<?= $row['id'] ?>" style="<?= ($current_status == 'Cancelled') ? 'opacity: 0.7; pointer-events: none;' : '' ?>">
+                    <a style="<?= ($current_status == 'Cancelled' || $current_status == 'Delivered') ? 'display: none;' : 'pointer-events: auto' ?>" href="update_order_status.php?id=<?= $row['id'] ?>&action=cancel" class="btn-cancel cancel-btn-<?= $row['id'] ?>" onclick="return confirm('Hủy đơn hàng #<?= $row['id'] ?>?')">
                         <i data-lucide="x"></i>
                     </a>
 
@@ -372,7 +548,24 @@ if (isset($_GET['token'])) {
                                 <div class="info-icon-circle"><i data-lucide="user"></i></div>
                                 <div>
                                     <span class="info-label">Khách hàng</span>
-                                    <span class="info-value"><?= htmlspecialchars($row['name']) ?></span>
+                                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px;">
+                                        <span class="info-value"><?= htmlspecialchars($row['name']) ?></span>
+                                        <?php
+                                        $order_userid = $row['userid'] ?? 0;
+                                        if ($order_userid > 0) {
+                                            $completed_orders = $loyalty_counts[$order_userid] ?? 0;
+                                            if ($completed_orders == 0) {
+                                                echo '<div style="display:inline-flex; align-items:center; gap: 4px; background: #fefce8; color: #d97706; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; border: 1px solid #fef3c7;"><i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Khách mới</div>';
+                                            } elseif ($completed_orders >= 5) {
+                                                echo '<div style="display:inline-flex; align-items:center; gap: 4px; background: #fff1f2; color: #e11d48; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; border: 1px solid #ffe4e6;"><i data-lucide="crown" style="width: 12px; height: 12px;"></i> VIP ('.$completed_orders.' đơn)</div>';
+                                            } else {
+                                                echo '<div style="display:inline-flex; align-items:center; gap: 4px; background: #f0fdf4; color: #16a34a; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; border: 1px solid #dcfce7;"><i data-lucide="heart" style="width: 12px; height: 12px;"></i> Khách quen ('.$completed_orders.' đơn)</div>';
+                                            }
+                                        } else {
+                                            echo '<span style="font-size: 0.7rem; color: #94a3b8; font-weight: 500; margin-left: 4px;">(Khách vãng lai)</span>';
+                                        }
+                                        ?>
+                                    </div>
                                 </div>
                             </div>
                             <div class="info-item">
@@ -397,7 +590,15 @@ if (isset($_GET['token'])) {
                                 <div class="info-icon-circle"><i data-lucide="shopping-bag"></i></div>
                                 <div style="width: 100%;">
                                     <span class="info-label">Đơn hàng</span>
-                                    <div class="products-list"><?= nl2br(htmlspecialchars($row['products'])) ?></div>
+                                    <div class="products-list">
+                                        <div style="font-weight: 700; color: var(--slate-800); margin-bottom: 4px;"><?= nl2br(htmlspecialchars($row['products'])) ?></div>
+                                        <?php if(!empty($row['note'])): ?>
+                                            <div style="background: #fff1f2; color: #e11d48; padding: 6px 10px; border-radius: 6px; font-style: italic; font-size: 0.85rem; border: 1px dashed #fda4af; margin-top: 8px;">
+                                                <i data-lucide="info" style="width: 14px; height: 14px; vertical-align: text-bottom; margin-right: 4px;"></i>
+                                                Ghi chú: <?= htmlspecialchars($row['note']) ?>
+                                            </div>
+                                        <?php endif; ?>
+                                    </div>
                                 </div>
                             </div>
                             <div class="info-item">
@@ -420,12 +621,22 @@ if (isset($_GET['token'])) {
                             </div>
                             
                             <span class="info-label">Trạng thái hiện tại:</span>
-                            <div class="status-badge-current">
-                                <i data-lucide="<?= $status_icon ?>"></i> <?= $status_text ?>
+                            <div class="status-badge-current" id="badge-<?= $row['id'] ?>">
+                                <i data-lucide="<?= $status_icon ?>" id="icon-<?= $row['id'] ?>"></i> <span id="text-<?= $row['id'] ?>"><?= $status_text ?></span>
                             </div>
 
                             <div class="status-actions">
-                                <?= $next_btn ?>
+                                <?php if ($current_status == 'Cancelled'): ?>
+                                    <div class="complete-badge" style="background:#fff1f2; color:#e11d48; border-color:#fda4af;"><i data-lucide="x-circle"></i> Đơn hàng đã bị hủy</div>
+                                <?php else: ?>
+                                    <select class="modern-search-input ajax-status-select" data-id="<?= $row['id'] ?>" style="font-weight: 600; cursor: pointer; color: var(--primary-indigo); border-color: #c7d2fe; padding-left: 1rem; <?= ($current_status == 'Delivered') ? 'background-color: #ecfdf5; color: #059669; border-color: #b7f6d9; pointer-events: none;' : '' ?>">
+                                        <option value="Pending" <?= (empty($current_status) || $current_status=='Pending') ? 'selected' : '' ?>>🕒 Chưa tiếp nhận</option>
+                                        <option value="Received" <?= $current_status=='Received' ? 'selected' : '' ?>>✔️ Đã tiếp nhận đơn</option>
+                                        <option value="Preparing" <?= $current_status=='Preparing' ? 'selected' : '' ?>>🔥 Đang chuẩn bị món</option>
+                                        <option value="Shipped" <?= $current_status=='Shipped' ? 'selected' : '' ?>>🚚 Đang giao hàng</option>
+                                        <option value="Delivered" <?= $current_status=='Delivered' ? 'selected' : '' ?>>🎉 Hoàn tất giao hàng</option>
+                                    </select>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
@@ -443,8 +654,83 @@ if (isset($_GET['token'])) {
         ?>
     </div>
 
+    <!-- Toast Notification cho thao tác đổi trạng thái -->
+    <div id="toast-notify" style="position: fixed; bottom: 2rem; right: 2rem; background: #22c55e; color: white; padding: 1rem 1.5rem; border-radius: 0.5rem; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); transform: translateY(150%); transition: transform 0.3s; z-index: 9999; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="check-circle" style="width: 18px;"></i> <span id="toast-msg">Đã cập nhật trạng thái đơn hàng!</span>
+    </div>
+
     <script>
         lucide.createIcons();
+
+        // AJAX Handle Select Status Change
+        document.querySelectorAll('.ajax-status-select').forEach(select => {
+            select.addEventListener('change', function() {
+                const orderId = this.getAttribute('data-id');
+                const newStatus = this.value;
+                const selectEl = this;
+                
+                // Disable temporarily
+                selectEl.disabled = true;
+
+                fetch('update_order_status.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `id=${orderId}&status_val=${newStatus}`
+                })
+                .then(res => res.json())
+                .then(data => {
+                    selectEl.disabled = false;
+                    if(data.status === 'success') {
+                        // Cập nhật text & style trực quan
+                        const badgeObj = document.getElementById('badge-' + orderId);
+                        const textObj = document.getElementById('text-' + orderId);
+                        const iconObj = document.getElementById('icon-' + orderId);
+                        
+                        let sText = '';
+                        let sIcon = '';
+                        switch(data.new_status) {
+                            case 'Pending': sText = 'Chưa tiếp nhận'; sIcon = 'clock'; break;
+                            case 'Received': sText = 'Đã tiếp nhận đơn'; sIcon = 'check-circle'; break;
+                            case 'Preparing': sText = 'Đang chuẩn bị món'; sIcon = 'coffee'; break;
+                            case 'Shipped': sText = 'Đang giao hàng'; sIcon = 'map-pin'; break;
+                            case 'Delivered': sText = 'Đã hoàn thành'; sIcon = 'star'; break;
+                        }
+
+                        textObj.innerText = sText;
+                        if(iconObj) {
+                            // Tạo DOM icon mới của Lucide
+                            const newI = document.createElement('i');
+                            newI.setAttribute('data-lucide', sIcon);
+                            newI.id = 'icon-' + orderId;
+                            iconObj.parentNode.replaceChild(newI, iconObj);
+                            lucide.createIcons();
+                        }
+
+                        if(data.new_status === 'Delivered') {
+                            selectEl.style.backgroundColor = '#ecfdf5';
+                            selectEl.style.color = '#059669';
+                            selectEl.style.borderColor = '#b7f6d9';
+                            selectEl.style.pointerEvents = 'none'; // Lock when completed
+                            document.querySelector('.cancel-btn-' + orderId).style.display = 'none';
+                        }
+
+                        // Hiển thị thông báo Toast góc màn hình
+                        const toast = document.getElementById('toast-notify');
+                        toast.style.transform = 'translateY(0)';
+                        setTimeout(() => {
+                            toast.style.transform = 'translateY(150%)';
+                        }, 3000);
+                    } else {
+                        alert('Có lỗi xảy ra: ' + data.message);
+                    }
+                })
+                .catch(err => {
+                    selectEl.disabled = false;
+                    alert('Lỗi kết nối server!');
+                    console.error(err);
+                });
+            });
+        });
     </script>
 </body>
 </html>

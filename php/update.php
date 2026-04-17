@@ -1,5 +1,5 @@
 <?php
-include("config.php");
+require_once __DIR__ . '/../config/database.php';
 $sql = "UPDATE users SET
 username='$_POST[username]',
 email='$_POST[email]',

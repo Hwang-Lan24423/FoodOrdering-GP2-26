@@ -1,4 +1,4 @@
-<?php require_once 'authController1.php'; ?>
+<?php require_once 'authController.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,8 +229,8 @@
             </button>
             
             <div class="links-wrapper">
-                <a href="forgot_password.php">Quên mật khẩu?</a>
-                <a href="userrole.php" style="color: var(--text-muted);">Trở về Trang chủ Khách hàng</a>
+                <a href="forgot_password1.php">Quên mật khẩu?</a>
+                <a href="userrole.php" style="color: var(--text-muted);">Back to Homepage</a>
             </div>
         </form>
     </div>

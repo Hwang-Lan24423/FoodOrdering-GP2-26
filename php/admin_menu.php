@@ -1,6 +1,6 @@
 <?php
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 $msg = '';
@@ -11,6 +11,9 @@ if(isset($_POST['submit'])){
     $p_name = mysqli_real_escape_string($conn, $_POST['pName']);
     $p_price = floatval($_POST['pPrice']);
     $p_code = mysqli_real_escape_string($conn, $_POST['pCode']);
+    $p_qty = intval($_POST['pQty']);
+    
+    $error = '';
     
     // Default image if none uploaded properly
     $target_file = "image/default.png";
@@ -19,28 +22,38 @@ if(isset($_POST['submit'])){
     if(isset($_FILES['image']) && $_FILES['image']['error'] == 0){
         $target_dir = "../assets/img/";
         $file_name = basename($_FILES['image']["name"]);
-        // Clean filename for safety
         $file_name = preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $file_name);
         $target_file = $target_dir . time() . "_" . $file_name;
         
         if(!move_uploaded_file($_FILES['image']["tmp_name"], $target_file)) {
-            $msg = "Lỗi khi tải ảnh lên.";
-            $msgClass = "var(--danger-color)";
+            $error = "Lỗi khi tải ảnh lên.";
         }
     }
 
-    if(empty($msg)) {
+    if(empty($error)) {
         $db_image_path = str_replace('../', '', $target_file);
-        $sql = "INSERT INTO product (product_name, product_price, product_image, product_code, status) VALUES ('$p_name', '$p_price', '$db_image_path', '$p_code', 'Available')";
+        $sql = "INSERT INTO product (product_name, product_price, product_qty, product_image, product_code, status) VALUES ('$p_name', '$p_price', '$p_qty', '$db_image_path', '$p_code', 'Available')";
         if(mysqli_query($conn, $sql)){
-            $msg = "Thêm món mới thành công!";
-            $msgClass = "var(--success-color)";
+            $_SESSION['admin_msg'] = "Thêm món mới thành công!";
+            $_SESSION['admin_msg_type'] = "var(--success-color)";
         } else {
-            $msg = "Lỗi khi lưu vào cơ sở dữ liệu.";
-            $msgClass = "var(--danger-color)";
+            $_SESSION['admin_msg'] = "Lỗi khi lưu vào cơ sở dữ liệu.";
+            $_SESSION['admin_msg_type'] = "var(--danger-color)";
         }
+    } else {
+        $_SESSION['admin_msg'] = $error;
+        $_SESSION['admin_msg_type'] = "var(--danger-color)";
     }
+    
+    // Redirect to self using GET
+    header("Location: admin_menu.php");
+    exit();
 }
+
+// Get message from session if exists
+$msg = $_SESSION['admin_msg'] ?? '';
+$msgClass = $_SESSION['admin_msg_type'] ?? '';
+unset($_SESSION['admin_msg'], $_SESSION['admin_msg_type']);
 
 render_admin_header('Quản lý Menu');
 ?>
@@ -65,7 +78,7 @@ render_admin_header('Quản lý Menu');
             </div>
             
             <div style="margin-bottom: 1.25rem;">
-                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Giá tiền ($)</label>
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Giá tiền</label>
                 <input type="number" min="1" step="0.01" name="pPrice" placeholder="VD: 15.00" required
                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none; font-family: inherit;">
             </div>
@@ -73,6 +86,12 @@ render_admin_header('Quản lý Menu');
             <div style="margin-bottom: 1.25rem;">
                 <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Mã sản phẩm</label>
                 <input type="text" name="pCode" placeholder="VD: M01" required
+                       style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none; font-family: inherit;">
+            </div>
+
+            <div style="margin-bottom: 1.25rem;">
+                <label style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Số lượng tồn kho</label>
+                <input type="number" min="0" name="pQty" placeholder="VD: 50" required
                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--border-color); border-radius: 0.5rem; outline: none; font-family: inherit;">
             </div>
             
@@ -104,12 +123,12 @@ render_admin_header('Quản lý Menu');
                 </thead>
                 <tbody>
                     <?php
-                    $res = mysqli_query($conn, "SELECT * FROM product ORDER BY product_id DESC");
+                    $res = mysqli_query($conn, "SELECT * FROM product ORDER BY product_id ASC");
                     while($row = mysqli_fetch_assoc($res)):
                     ?>
                     <tr>
                         <td>
-                            <img src="../<?php echo str_replace('image/', 'assets/img/', str_replace('\\', '/', htmlspecialchars($row['product_image']))); ?>" alt="product" 
+                            <img src="../<?php echo str_replace('\\', '/', htmlspecialchars($row['product_image'])); ?>" alt="product" 
                                  style="width: 50px; height: 50px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border-color);">
                         </td>
                         <td>
@@ -118,7 +137,8 @@ render_admin_header('Quản lý Menu');
                             </div>
                             <div style="font-size: 0.85rem; color: var(--text-muted);">
                                 Mã: <span style="font-weight: 500;"><?php echo htmlspecialchars($row['product_code']); ?></span> | 
-                                Giá: <span style="font-weight: 600; color: var(--primary-color);"><?php echo number_format($row['product_price'], 0, ',', '.'); ?> ₫</span>
+                                Giá: <span style="font-weight: 600; color: var(--primary-color);"><?php echo number_format($row['product_price'], 0, ',', '.'); ?> ₫</span> |
+                                Tồn kho: <span style="font-weight: 600;"><?php echo htmlspecialchars($row['product_qty']); ?></span>
                             </div>
                         </td>
                         <td>

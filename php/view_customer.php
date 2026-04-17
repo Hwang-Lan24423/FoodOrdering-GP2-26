@@ -1,7 +1,7 @@
 <?php
 // Bắt đầu session và gọi cấu hình
 include("session.php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 // Kiểm tra xem có nhận được ID của khách hàng để hiển thị hay không
@@ -34,7 +34,7 @@ render_admin_header('Chi tiết Khách hàng');
     <!-- Nút quay lại và Tiêu đề -->
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
         <h3 style="font-size: 1.25rem;">Hồ sơ Khách hàng #<?php echo $customer['id']; ?></h3>
-        <a href="customerprofile.php" class="btn" style="background: #f1f5f9; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main);">
+        <a href="customer_management.php" class="btn" style="background: #f1f5f9; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-main);">
             <i data-lucide="arrow-left" style="width: 16px;"></i> Quay lại
         </a>
     </div>

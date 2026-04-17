@@ -1,5 +1,5 @@
 <?php include("session.php");
-require 'config.php'; ?>
+require_once __DIR__ . '/../config/database.php'; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -20,6 +20,24 @@ require 'config.php'; ?>
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
             overflow-y: visible;
+        }
+        .btn-indigo {
+            background-color: #6366f1;
+            color: white !important;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            text-decoration: none !important;
+        }
+        .btn-indigo:hover {
+            background-color: #4f46e5;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
     </style>
 </head>
@@ -45,20 +63,19 @@ require 'config.php'; ?>
   <div class="collapse navbar-collapse" id="collapsibleNavbar">
     <ul class="navbar-nav ml-auto">
       <li class="nav-item">
-        <a class="nav-link active" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
+        <a class="nav-link" href="menu_milktea.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="index2.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
+        <a class="nav-link" href="menu_cakes.php">Cakes  &nbsp;<i class="fas fa-birthday-cake"></i></a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="index1.php">Milk Tea &nbsp;<i class='fas fa-glass-cheers'></i></a>
-      </li>
-     
       <li class="nav-item">
         <a class="nav-link" href="cart.php">Cart &nbsp;<i class="fas fa-shopping-cart"></i> <span id="cart-item" class="badge badge-danger"></span></a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="orderhistory.php">History &nbsp;<i class="fas fa-book"></i></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" href="profile.php">Profile  &nbsp;<i class="fas fa-user"></i></a>
       </li>
       <li class="nav-item">
       <a href="index.php?logout=1" onclick="return confirm('Are you sure you want to logout?');" class="nav-link">Logout &nbsp;<i class="fas fa-sign-out-alt"></i></a>   
@@ -146,7 +163,7 @@ require 'config.php'; ?>
                 </div>
 
                 <div class="d-flex flex-column" style="gap: 12px; margin-top: 2.5rem;">
-                    <a href="edit_customer.php?id=<?= $row['id'] ?>" class="btn-indigo w-100 justify-content-center py-2 shadow-sm">
+                    <a href="user_edit_profile.php" class="btn-indigo w-100 justify-content-center py-2 shadow-sm">
                         <i data-lucide="edit-3" style="width: 18px; height: 18px;"></i> Cập nhật thông tin
                     </a>
                 </div>

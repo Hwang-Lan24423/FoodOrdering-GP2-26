@@ -2,7 +2,7 @@
  if(isset($_POST["customer_id"]))  
  {  
       $output = '';  
-      require 'config.php';
+      require_once __DIR__ . '/../config/database.php';
       $connect = $conn;
       $query = "SELECT * FROM users WHERE id = '".$_POST["customer_id"]."'";  
       $result = mysqli_query($connect, $query);  

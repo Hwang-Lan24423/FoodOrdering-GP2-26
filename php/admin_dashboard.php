@@ -1,6 +1,6 @@
 <?php
 include("session(staffadmin).php");
-require 'config.php';
+require_once __DIR__ . '/../config/database.php';
 require 'admin_layout.php';
 
 // Fetch Statistics
@@ -17,11 +17,25 @@ $pending_orders_res = mysqli_query($conn, "SELECT COUNT(*) as count FROM orders 
 $pending_orders = mysqli_fetch_assoc($pending_orders_res)['count'];
 
 // Fetch Recent Orders
-$recent_orders_sql = "SELECT id, name, products, amount_paid, order_timestamp, order_status FROM orders ORDER BY order_timestamp DESC LIMIT 5";
+$recent_orders_sql = "SELECT id, name, products, note, amount_paid, order_timestamp, order_status FROM orders ORDER BY order_timestamp DESC LIMIT 5";
 $recent_orders = mysqli_query($conn, $recent_orders_sql);
+
+// Fetch Chart Data
+$chart_query = "SELECT order_timestamp, amount_paid FROM orders WHERE order_status = 'Delivered' ORDER BY order_timestamp ASC";
+$chart_result = mysqli_query($conn, $chart_query);
+$chart_data = '';
+while($crow = mysqli_fetch_array($chart_result)) {
+    $chart_data .= "{ period:'".$crow["order_timestamp"]."', revenue:".$crow["amount_paid"]."}, ";
+}
+$chart_data = substr($chart_data, 0, -2);
 
 render_admin_header('Dashboard Overview');
 ?>
+
+<!-- Morris.js Dependencies -->
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.css">
+<script src="//cdnjs.cloudflare.com/ajax/libs/raphael/2.1.0/raphael-min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/morris.js/0.5.1/morris.min.js"></script>
 
 <div class="stat-grid">
     <div class="card stat-card">
@@ -71,10 +85,15 @@ render_admin_header('Dashboard Overview');
         <h3 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Quick Actions</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
             <a href="admin_menu.php" class="btn btn-primary" style="text-align: center; text-decoration: none; display: block; padding: 0.75rem;">Add New Product</a>
-            <a href="Admin(inventory).php" class="btn" style="text-align: center; text-decoration: none; display: block; border: 1px solid var(--border-color); padding: 0.75rem;">Update Inventory</a>
+            <a href="admin_inventory.php" class="btn" style="text-align: center; text-decoration: none; display: block; border: 1px solid var(--border-color); padding: 0.75rem;">Update Inventory</a>
             <a href="profit.php" class="btn" style="text-align: center; text-decoration: none; display: block; background: #f1f5f9; color: var(--text-main); padding: 0.75rem;">View Profit Reports</a>
         </div>
     </div>
+</div>
+
+<div class="card" style="margin-top: 1.5rem;">
+    <h3 style="margin-bottom: 1.5rem; font-size: 1.125rem;">Revenue Trend (VNĐ)</h3>
+    <div id="revenue-chart" style="height: 300px;"></div>
 </div>
 
 <div class="card" style="margin-top: 1.5rem;">
@@ -89,6 +108,7 @@ render_admin_header('Dashboard Overview');
                     <th>Amount</th>
                     <th>Status</th>
                     <th>Date</th>
+                    <th>Note</th>
                 </tr>
             </thead>
             <tbody>
@@ -110,6 +130,9 @@ render_admin_header('Dashboard Overview');
                         <span class="badge <?php echo $badgeClass; ?>"><?php echo $status; ?></span>
                     </td>
                     <td><?php echo date('M d, Y', strtotime($order['order_timestamp'])); ?></td>
+                    <td style="font-size: 0.85rem; color: #e11d48; font-style: italic; min-width: 150px; word-wrap: break-word;">
+                        <?php echo !empty($order['note']) ? nl2br(htmlspecialchars($order['note'])) : '-'; ?>
+                    </td>
                 </tr>
                 <?php endwhile; ?>
             </tbody>
@@ -118,5 +141,28 @@ render_admin_header('Dashboard Overview');
 </div>
 
 
+
+<script>
+$(document).ready(function() {
+    if ("<?php echo $chart_data; ?>" !== "") {
+        Morris.Line({
+            element : 'revenue-chart',
+            data:[<?php echo $chart_data; ?>],
+            xkey:'period',
+            ykeys:['revenue'],
+            labels:['Doanh thu (₫)'],
+            lineColors: ['#6366f1'],
+            lineWidth: 3,
+            pointSize: 4,
+            hideHover:'auto',
+            parseTime: true,
+            resize: true,
+            preUnits: '₫',
+            gridLineColor: '#e2e8f0',
+            gridTextColor: '#64748b'
+        });
+    }
+});
+</script>
 
 <?php render_admin_footer(); ?>

@@ -1,4 +1,4 @@
-<?php require_once 'authController1.php'; ?>
+<?php require_once 'authController.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +19,7 @@
     <div class="auth-container">
         <div class="auth-header">
             <div class="icon-wrapper">
-                <i data-lucide="refresh-cw" style="width: 32px; height: 32px;"></i>
+                <i data-lucide="shield-ellipsis" style="width: 32px; height: 32px;"></i>
             </div>
             <h2>Reset Password</h2>
             <p>Please enter your new password below.</p>
@@ -39,23 +39,27 @@
                 <label for="password">New Password</label>
                 <div class="input-group">
                     <i data-lucide="lock" class="input-icon"></i>
-                    <input type="password" name="password" id="myInput" class="form-control form-control-with-icon" placeholder="••••••••" required>
-                    <i data-lucide="eye" class="toggle-password" onclick="togglePasswordVisibility()" id="eyeIcon"></i>
+                    <input type="password" name="password" id="password" class="form-control form-control-with-icon" placeholder="••••••••" required>
+                    <i data-lucide="eye" class="toggle-password" onclick="togglePassword('password', 'eyeIcon1')" id="eyeIcon1"></i>
                 </div>
             </div>
-            
+
             <div class="form-group">
                 <label for="passwordConf">Confirm New Password</label>
                 <div class="input-group">
-                    <i data-lucide="lock" class="input-icon"></i>
-                    <input type="password" name="passwordConf" id="myInputConf" class="form-control form-control-with-icon" placeholder="••••••••" required>
-                    <i data-lucide="eye" class="toggle-password" onclick="togglePasswordVisibilityConf()" id="eyeIconConf"></i>
+                    <i data-lucide="lock-keyhole" class="input-icon"></i>
+                    <input type="password" name="passwordConf" id="passwordConf" class="form-control form-control-with-icon" placeholder="••••••••" required>
+                    <i data-lucide="eye" class="toggle-password" onclick="togglePassword('passwordConf', 'eyeIcon2')" id="eyeIcon2"></i>
                 </div>
             </div>
-            
-            <button type="submit" name="reset-password-btn" class="btn-primary" style="margin-top: 1rem;">
-                Reset Password <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+
+            <button type="submit" name="reset-password-btn" class="btn-primary">
+                Update Password <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
             </button>
+            
+            <div class="links-wrapper">
+                <a href="login.php" style="color: var(--text-muted);">Back to Login</a>
+            </div>
         </form>
     </div>
 
@@ -64,20 +68,14 @@
         lucide.createIcons();
 
         // Toggle Password Visibility
-        function togglePasswordVisibility() {
-            var x = document.getElementById("myInput");
-            if (x.type === "password") {
-                x.type = "text";
+        function togglePassword(inputId, iconId) {
+            var input = document.getElementById(inputId);
+            var icon = document.getElementById(iconId);
+            
+            if (input.type === "password") {
+                input.type = "text";
             } else {
-                x.type = "password";
-            }
-        }
-        function togglePasswordVisibilityConf() {
-            var x = document.getElementById("myInputConf");
-            if (x.type === "password") {
-                x.type = "text";
-            } else {
-                x.type = "password";
+                input.type = "password";
             }
         }
     </script>
